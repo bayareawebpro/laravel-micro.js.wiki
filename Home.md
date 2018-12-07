@@ -9,7 +9,65 @@ The container is the heart of the application and has many useful methods for in
 
 
 ```
+import LaravelMicro from "laravel-micro.js"
+import Authenticate from "./Middleware/Authenticate"
+export default class Application extends LaravelMicro {
+
+	/** Application Constructor */
+	constructor() {
+		super()
+	}
+
+	/** Boot the Application Service Providers */
+	boot() {
+		this.bootProviders()
+	}
+
+	/** Start the Primary Application Service */
+	start() {
+		this.make('VueRoot').$mount('#app')
+	}
+
+	/**
+	 * Run the Request through the Middleware Kernel
+	 * (called before every route)
+	 * @return void
+	 */
+	run(request) {
+
+		//Make the Application Kernel instance.
+		const kernel = this.make('Kernel')
+
+		//Set Global Middleware on the Kernel.
+		kernel.setMiddleware([
+			Authenticate,
+			RandomLoadingText
+		])
+
+		//Get the response from the middleware kernel.
+		kernel.handle(request, (finalRequest) => {
+			const next = finalRequest.get('next')
+			if (this.isCallable(next)) next()
+		})
+	}
+}
+
+/**
+* Bootstrap the application
+*/
+import ErrorHandler from "./MyErrorHandler"
+import Application from "./Application"
+import Providers from "./ServiceProviders"
+
 const app = new Application
+app.errorHandler(Handler)
+
+Providers.forEach((ServiceProvider)=>{
+    app.register(ServiceProvider)
+})
+
+app.boot()
+app.start()
 ```
 
 ---
