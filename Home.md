@@ -9,7 +9,7 @@ The container is the heart of the application and has many useful methods for in
 
 
 ```
-const App = new Application
+const app = new Application
 ```
 
 ---
@@ -17,14 +17,13 @@ const App = new Application
 ## Middleware Pipelines
 
 ```
-
 const PipeState = { state: 0 }
 import {PipeA, PipeB, PipeC} from "./Mocks"
 
-App.bind('App', App)
-App.bind('PipeA', PipeA)
-App.bind('PipeB', PipeB)
-App.bind('PipeC', PipeC)
+app.bind('App', App)
+app.bind('PipeA', PipeA)
+app.bind('PipeB', PipeB)
+app.bind('PipeC', PipeC)
 
 const result = (new Pipeline(App))
     .send(PipeState)
@@ -47,20 +46,20 @@ The global middleware pipeline can pass an instance of "something" (whatever typ
  * @param {Array}
  */
 import Authenticate from './services/Middleware/Authenticate'
-App.middleware([
+app.middleware([
     Authenticate,
 ])
 
-App.bind('Request', {
+app.bind('Request', {
 	currentUser: null
 })
 
-App.boot()
+app.boot()
 ```
 
 ## Service Providers
 
-### **`App.register(MyServiceProvider)`**
+### **`app.register(MyServiceProvider)`**
 
 Service Providers declare their provided bindings in the "provides" method.  
 
@@ -100,23 +99,23 @@ export default class AppServiceProvider extends ServiceProvider {
 **Register Service Providers with the container.**
 
 ```
-App.register(MyServiceProvider)
-App.register(MyOtherServiceProvider)
+app.register(MyServiceProvider)
+app.register(MyOtherServiceProvider)
 ```
 
 **Boot the Service Providers.**
 
 ```
-App.boot()
+app.bootProviders()
 ```
 
-**`App.isRegistered(string ProviderName)`**
+**`app.isRegistered(string ProviderName)`**
 
 Determines if a Service Provider is registered:
 
 ```
-if(!App.isRegistered('NotificationServiceProvider')){
-    App.register(AlertServiceProvider)
+if(!app.isRegistered('NotificationServiceProvider')){
+    app.register(AlertServiceProvider)
 }
 ```
 ---
@@ -132,19 +131,19 @@ The container is the heart of your application and has many useful methods for i
 ### Binding Alias References: From Abstract to Concrete
 Add an binding for an abstract alias that returns a concrete instance.
 
-**`App.bind(alias {String}, abstract {*}, isSharable {boolean})`**
+**`app.bind(alias {String}, abstract {*}, isSharable {boolean})`**
 
 
 **Bind a Class Constructor with Auto-Dependency Injection:**
 
 ```
-App.bind('Config', ConfigClass)
+app.bind('Config', ConfigClass)
 ```
 
 
 **Bind a Object:**
 ```
-App.bind('Config', {
+app.bind('Config', {
     debug: false,
 })
 ```
@@ -152,16 +151,16 @@ App.bind('Config', {
 Bind a Class that provides a service and a callback that Injects the Dependency and provides a value:
 
 ```
-App.bind('Auth', Auth, true)
+app.bind('Auth', Auth, true)
 
-const loginToken = App.make('Auth').getToken()
+const loginToken = app.make('Auth').getToken()
 ```
 
 ---
-**`App.setInstance(abstract, concrete, shared = false)`**
+**`app.setInstance(abstract, concrete, shared = false)`**
 
 ```
-App.setInstance('FileReader', new FileReader, true) //allow sharing
+app.setInstance('FileReader', new FileReader, true) //allow sharing
 ```
 ---
 
@@ -176,26 +175,26 @@ export default class MyService {
         this.config = Config
     }
 }
-App.bind(Config)
-App.bind(MyService)
+app.bind(Config)
+app.bind(MyService)
 
-const ServiceInstance = App.make('MyService')
+const ServiceInstance = app.make('MyService')
 ```
 
 
-**`App.make(abstract)`**
+**`app.make(abstract)`**
 
 Build or Resolve an instance from the container.
 
 ```
-const DatabaseService = App.make('DatabaseService')
+const DatabaseService = app.make('DatabaseService')
 ```
 
 ---
-**`App.destroy(abstract)`**
+**`app.destroy(abstract)`**
 
 ```
-App.destroy('MyService')
+app.destroy('MyService')
 
 Container: UnBinding: "MyService"...
 Container: UnSharing "MyService"...
@@ -204,36 +203,36 @@ Container: Cleaning up resolved references of "MyService"...
 ```
 ---
 
-**`App.isBound(abstract)`**
+**`app.isBound(abstract)`**
 
 Determines if a binding is available.
 Useful for binding temporary services or required services.
 
 ```
-if(!App.isBound('App')) {
-    App.bind('App', () => App, true) //allow sharing
+if(!app.isBound('App')) {
+    app.bind('App', () => App, true) //allow sharing
 }
 ```
 
 ---
 
-**`App.isResolved(abstract)`**
+**`app.isResolved(abstract)`**
 
 Determines if a service abstract has an shared concrete instance that's already resolved.
 
 ```
-if(App.isResolved('DatabaseService')){
-    App.destroy('DatabaseService')
+if(app.isResolved('DatabaseService')){
+    app.destroy('DatabaseService')
 }
 ```
 ---
 
-**`App.rebound(abstract)`**
+**`app.rebound(abstract)`**
 
 Destroy and re-build a service abstract that has a shared concrete instance that's already resolved.
 
 ```
-App.rebound('AuthToken')
+app.rebound('AuthToken')
 ```
 ---
 
@@ -244,19 +243,19 @@ You can share many references with many objects and revoke access to all instanc
 
 
 ```
-App.bind('TempService', () => {
+app.bind('TempService', () => {
     console.log('ok')
     return 'ok'
 })
 
-App.bind('tempInstance', () => {
-    const tempInstance = App.make('TempService')
-    setTimeout(() => App.unBind('tempInstance'), 10 * 1000)
+app.bind('tempInstance', () => {
+    const tempInstance = app.make('TempService')
+    setTimeout(() => app.unBind('tempInstance'), 10 * 1000)
     console.log('You have 10 seconds to use me!')
     return tempInstance
 }, true)
 
-App.share('tempInstance').withOthers(window)
+app.share('tempInstance').withOthers(window)
 
 window.tempInstance()
 
@@ -265,7 +264,7 @@ wait 10 seconds...
 window.tempInstance()
 Uncaught ReferenceError: tempInstance is not defined
 
-App.make('tempInstance')
+app.make('tempInstance')
 Container: No Binding found for "tempInstance".
 
 ```
@@ -274,19 +273,19 @@ Container: No Binding found for "tempInstance".
 ```
 let MortalA, MortalB = {}
 
-App.bind('Potions', ['brewDragon', 'brewLizard', 'brewOger'])
+app.bind('Potions', ['brewDragon', 'brewLizard', 'brewOger'])
 
-App.bind('doMagic', (Potions) => (new Wizard(Potions)).brew())
+app.bind('doMagic', (Potions) => (new Wizard(Potions)).brew())
 
-App.bind('playMusic', () => (new MusicBox).play())
+app.bind('playMusic', () => (new MusicBox).play())
 
-App.bind('toMereMortal', () => {
-    App.unShare('playMusic')
-    App.unShare('doMagic')
-    App.unShare('toMereMortal')
+app.bind('toMereMortal', () => {
+    app.unShare('playMusic')
+    app.unShare('doMagic')
+    app.unShare('toMereMortal')
 })
 
-App.share('doMagic', 'playMusic', 'toMereMortal').with(MortalA, MortalB)
+app.share('doMagic', 'playMusic', 'toMereMortal').with(MortalA, MortalB)
 
 MortalA.doMagic()
 MortalB.playMusic() 
@@ -313,15 +312,15 @@ Debugging methods allow you to list the current state of
 the application container by logging the results to the console for table display.
 
 ```
-App.listProviders()
-App.listBindings()
-App.listMethods()
-App.listShared()
+app.listProviders()
+app.listBindings()
+app.listMethods()
+app.listShared()
 ```
 
 ---
 
-**`App.getName(Thing)`** 
+**`app.getName(Thing)`** 
 
 Returns a string of the Object "name" property or "constructor name" (class name).
 
@@ -331,6 +330,7 @@ Returns a string of the Object "name" property or "constructor name" (class name
 To make code as reusable as possible, a mixin is provided that allows you to create class traits.
 
 _**Define a Class Trait:**_
+
 ```
 import Mixin from "../Utilities/Mixin"
 export default (instance) => Mixin(instance, {
@@ -345,6 +345,7 @@ export default (instance) => Mixin(instance, {
     }
 })
 ```
+
 _**Trait Usage:**_
 
 ```
@@ -366,18 +367,18 @@ CanDebug(MyClass)
 ## Error Handling
 Setting an error handler on the container allows you to catch all errors that bubble up from conatiner bindings.
 
-### **`App.errorHandler(callback or ClassObject)`**
+### **`app.errorHandler(callback or ClassObject)`**
 
 You can set the container error handler to a class or callback, (disabled by default).
 
 ```
 const App = new Application
-App.errorHandler(MyErrorHandlerClass)
+app.errorHandler(MyErrorHandlerClass)
 ```
 or use a callback:
 
 ```
-App.errorHandler((Error) => {
+app.errorHandler((Error) => {
     console.error(Error)
 })
 ```
@@ -424,10 +425,10 @@ In the example below:
 1) An exception is thrown as the container attempts to make "badBinding"
 2) The exception is handled and it's handle method is called.
 3) The handle method dictates the app should return an instance of "backupObject" in it's place.
-2) Every subsequnt call to "App.make('badBinding')" will return the shared instance of "backupObject".  
+2) Every subsequnt call to "app.make('badBinding')" will return the shared instance of "backupObject".  
 
 ```
-App.bind('backupObject', () => { 
+app.bind('backupObject', () => { 
 	return { yourGood: true } 
 })
 
@@ -441,18 +442,18 @@ class MyException extends Exception{
         super(...args)
         this.handle = (App) => {
             console.log('MyException Encountered, Self-Handling by Providing "backupObject"')
-            return App.make('backupObject')
+            return app.make('backupObject')
         }
     }
 }
 
-App.errorHandler(Handler)
+app.errorHandler(Handler)
 
-App.bind('badBinding', () => {
+app.bind('badBinding', () => {
 	throw new MyException('HAHA Immediate Fail.')
 })
 
-const result =  App.make('badBinding')
+const result =  app.make('badBinding')
 
 Container: Sharing Instance of "App".
 Container Binding: "backupObject"...
@@ -510,174 +511,3 @@ export default class Exception extends Error{
 }
 
 ```
----
-
-
-
-
-#### Custom Error Handling
-
-```
-/** List available methods **/
-//console.log(App.availableMethods())
-
-/** List available services **/
-//this.App.list()
-
-/**
- * Alias this Instance as a Object Property.
- * @param obj {Object}
- * @param name {String}
- */
-//console.log(window.$App)
-
-/**
- * Register an Alias to the Application on another Object.
- * @param obj {Object}
- * @param name {String}
- */
-//App.boot()
-
-/**
- * Share references to services with other objects.
- * @param obj [String]
- * @param name [Object]
- */
-//App.share('App').with(window)
-
-// App.bind( '$object', {test: 123}, true)
-//
-// console.log(App.make('$object'))
-// console.log(App.make('$object'))
-//
-// App.unShare('$object')
-//
-// console.log(App.make('$object'))
-//
-// App.listProviders()
-// App.listBindings()
-// App.listSharable()
-
-// App.list()
-// App.getName('asd')
-// console.log(window.App())
-// App.unshare('App')
-// console.log(window.App())
-/**
- * Request Service Provider
- * @type {Request}
- */
-// const Request = App.make('$request')
-// console.log(Request.all())
-// console.log(Request.searchParams.get('asd'))
-
-/**
- * Artisan Service Provider
- * @type {Artisan}
- */
-// const Artisan = App.make('$artisan')
-// Artisan.makeProvider('TestService')
-/**
- * Auth Service Provider
- * @type {Auth}
- */
-// const Auth = App.make('$auth')
-
-
-/**
- * HttpStatus Service Provider
- * @type {HttpStatus}
- */
-//Test HttpStatus Service Provider
-// const HttpStatus = App.make('$http.status')
-
-//Test Rebound method.
-// console.log(App.rebound('$http.status'))
-
-/**
- * Storage Service Provider
- * @type {Storage}
- */
-// const Storage = App.make('$storage.persistent')
-
-//Test Value
-// Storage.set('test', 123)
-// console.log(Storage.get('test'))
-
-//Test Object
-// Storage.set('test', {prop:123})
-// console.log(Storage.get('test'))
-
-//Test Array
-// Storage.set('test', [{prop:123}, {prop:123}])
-// console.log(Storage.get('test'))
-
-/**
- * Cookies Service Provider
- * @type {Cookies}
- */
-// const Cookies = App.make('$cookies')
-// Cookies.set('test', 123)
-// console.log(Cookies.get('test'))
-// Cookies.forget('test')
-// console.log(Cookies.get('test'))
-
-/**
- * Config Service Provider
- * @type {Config}
- */
-// const Config = App.make('$config')
-// console.log(Config.get('env'))
-// Config.set('env', 'production')
-// console.log(Config.get('env'))
-
-/**
- * Http Service Provider
- * @type {Http}
- */
-// const Http = App.make('$http')
-// Http.request({method: 'get', url: '/cms/pages'})
-//     .then(({data})=> {
-//         //done
-//     })
-
-/**
- * HttpResource Service Provider
- * @type {HttpResource}
- */
-// const HttpResource = App.make('$http.pages')
-// HttpResource
-//     .route('edit', {id: 1})
-//     .then(({data})=> {
-//         //done
-//     })
-
-/**
- * Console Service Provider
- * @type {Console}
- */
-// const Console = App.make('$console')
-// Console.info('Console: Testing!')
-// Console.error('Console: Testing!')
-// Console.warn('Console: Testing!')
-// Console.table(App.all())
-
-
-/**
- * Store Service Provider
- * @type {Store}
- */
-// let Store = App.make('$store')
-// Store.commit('pages.entity', {
-//     title: 'test'
-// })
-// console.log(Store.get('pages.entity'))
-// App.destroy('$store')
-
-// Store = App.rebound('$store')
-// console.log(Store.get('pages.entity'))
-
-
-```
-
-
