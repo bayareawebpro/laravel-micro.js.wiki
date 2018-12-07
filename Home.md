@@ -1,12 +1,62 @@
-# Core Features & Usage Examples
+# LaravelMicro.js
+
+Laravel.js is a front-end framework for javascript applications that provides a dependency injection container and familiar framework design that encourages you to use object oriented principals in your frontend application.
  
  
-### Application _extends_ Container
+### Application _extends_ LaravelMicro (Container)
 
 The container is the heart of the application and has many useful methods for interacting with services and bindings.
 
+```
+/**
+* Bootstrap the application
+*/
+import ErrorHandler from "./MyErrorHandler"
+import Application from "./Application"
+import Providers from "./ServiceProviders"
+
+const app = new Application
+app.errorHandler(Handler)
+
+Providers.forEach((ServiceProvider)=>{
+    app.register(ServiceProvider)
+})
+
+app.boot()
+app.start()
+```
+
+---
+
+
+## Middleware Pipelines
 
 ```
+const PipeState = { state: 0 }
+import {PipeA, PipeB, PipeC} from "./Mocks"
+
+app.bind('App', App)
+app.bind('PipeA', PipeA)
+app.bind('PipeB', PipeB)
+app.bind('PipeC', PipeC)
+
+const result = (new Pipeline(App))
+    .send(PipeState)
+    .through([PipeA, PipeB, PipeC])
+    .via('handle')
+    .then((obj) => {
+        obj.state = (obj.state * 2)
+        return obj
+    })
+//result.state === 10
+```
+### Global Application Middleware
+
+The global middleware pipeline can pass an instance of "something" (whatever type of object you want it to be) to each subsuquent class until it's final state can be acted upon.
+
+#### Appplication Class Example
+```
+
 import LaravelMicro from "laravel-micro.js"
 import Authenticate from "./Middleware/Authenticate"
 export default class Application extends LaravelMicro {
@@ -50,67 +100,105 @@ export default class Application extends LaravelMicro {
 	}
 }
 
-/**
-* Bootstrap the application
-*/
-import ErrorHandler from "./MyErrorHandler"
-import Application from "./Application"
-import Providers from "./ServiceProviders"
+```
 
-const app = new Application
-app.errorHandler(Handler)
+#### Vue Router Example
+```
+import Routes from "./Routes"
+import Root from "./Root"
 
-Providers.forEach((ServiceProvider)=>{
-    app.register(ServiceProvider)
+this.app.bind('Router', () => new VueRouter(Routes))
+
+//Add Root Vue Instance
+this.app.bind('VueRoot', (Router, Events) => {
+
+	//Capture a new request instance and run it through the middleware pipeline.
+	Router.beforeEach((to, from, next) => {
+		this.app.run(this.app.make('Request').capture(to, from, next))
+	})
+
+	Root.router = Router
+	
+	return new Vue(Root)
 })
-
-app.boot()
-app.start()
 ```
 
----
-
-## Middleware Pipelines
+#### Middleware Pipe Class
 
 ```
-const PipeState = { state: 0 }
-import {PipeA, PipeB, PipeC} from "./Mocks"
+export default class Authenticate {
 
-app.bind('App', App)
-app.bind('PipeA', PipeA)
-app.bind('PipeB', PipeB)
-app.bind('PipeC', PipeC)
+		/**
+     * @param app {Application}
+     * @param next
+     * @return void
+     */
+     
+    constructor(App){
+        this.app = App
+    }
+    
+    /**
+     * Handle Middleware
+     * @param request {Request}
+     * @param nextPipe
+     * @return void
+     */
+    handle(request, next) {
+    
 
-const result = (new Pipeline(App))
-    .send(PipeState)
-    .through([PipeA, PipeB, PipeC])
-    .via('handle')
-    .then((obj) => {
-        obj.state = (obj.state * 2)
-        return obj
-    })
-//result.state === 10
+      //Get parameters from the route request.
+      const to = request.get('to')
+      const from = request.get('from')
+      const routerNext = request.get('next')
+      
+      //Call the next middleware pipe.
+      next(request)
+    }
+}
 ```
-### Global Application Middleware
 
-The global middleware pipeline can pass an instance of "something" (whatever type of object you want it to be) to each subsuquent class until it's final state can be acted upon.
-
+#### Middleware Pipeline (App Kernel)
 ```
+import Pipeline from "laravel-micro.js"
+export default class Kernel{
+    /**
+     * App Kernel Constructor
+     * @return void
+     */
+    constructor(App) {
+        this.app = App
+        this._middleware = []
+        this._pipeline = new Pipeline(App)
+    }
 
-/**
- * Register Middleware Stack
- * @param {Array}
- */
-import Authenticate from './services/Middleware/Authenticate'
-app.middleware([
-    Authenticate,
-])
+    /**
+     * Set Middleware Stack
+     * @param middleware {Array}
+     * @return void
+     */
+    setMiddleware(middleware){
+        this._middleware = middleware
+    }
 
-app.bind('Request', {
-	currentUser: null
-})
-
-app.boot()
+    /**
+     * Register Middleware Stack
+     * @param request {*}
+     * @param then {function}
+     * @return {*}
+     */
+    handle(request, then = (response) => response){
+        try{
+            return this._pipeline
+                .send(request)
+                .through(this._middleware)
+                .via('handle')
+                .then(then)
+        }catch (e) {
+            this.app.handleError(e)
+        }
+    }
+}
 ```
 
 ## Service Providers
@@ -122,41 +210,77 @@ Service Providers declare their provided bindings in the "provides" method.
 Providers which set `this.deferred=true` will not have their boot method called until the first binding is resolved.
 
 ```
-import ServiceProvider from "./ServiceProvider"
+/**
+* All Providers are deferred by default. The "boot" method will not 
+* be called until the service is resolved the first time.
+* To force the provider to boot when the bootProviders method is 
+* called, change "deferred" to "false" in the constructor.
+*/
+
+import {ServiceProvider} from "laravel-micro.js"
 export default class AppServiceProvider extends ServiceProvider {
 
-    constructor(App) {
-        super(App)
-        this.deferred = true
-    }
-    
-    /**
-     * Register any application services.
-     * @return void
-     */
-    register() {
-        this.app.bind('MyDeferredBinding', MyDeferredClass, true)
-    }
+	/**
+	* Provider Constructor.
+	* @param app {Application}
+	* @return void
+	*/
+	constructor(app) {
+		super(app)
+		this.deferred = true  //true by default
+	}
 
-    /**
-     * Boot any application services.
-     * @return void
-     */
-    boot() {
+	/**
+	* Register any application services.
+	* @return void
+	*/
+	register() {
+	
+		//shared instance once resolved by default
+		this.app.bind('MyService', MyImplementation) 
+	}
 
-    }
+	/**
+	* Boot any application services.
+	* @return void
+	*/
+	boot() {
+		const instance = this.app.make('MyService')
+		instance.serviceMe()
+	}
 
-    static get provides() {
-        return ['MyDeferredBinding']
-    }
+	/**
+	* Declare the aliases for the provided services.
+	* Used to boot the provider if the service is deferred.
+	* @return {Array}
+	*/
+	get provides() {
+		return ['MyService']
+	}
 }
 ```
 
 **Register Service Providers with the container.**
 
 ```
-app.register(MyServiceProvider)
-app.register(MyOtherServiceProvider)
+
+const app = new App
+
+app.register(AppServiceProvider)
+app.register(AuthServiceProvider)
+app.register(VueServiceProvider)
+app.register(HttpServiceProvider)
+app.register(StoreServiceProvider)
+// etc...
+
+// or short and sweet...
+import Providers from "./ServiceProviders"
+Providers.forEach((provider) => app.register(provider))
+
+/**
+* Once all the providers are registered, call the "bootProviders" method:
+*/
+app.bootProviders()
 ```
 
 **Boot the Service Providers.**
@@ -183,7 +307,6 @@ if(!app.isRegistered('NotificationServiceProvider')){
 The container is the heart of your application and has many useful methods for interacting with services and bindings.
 
 ---
-
 ### Binding Alias References: From Abstract to Concrete
 Add an binding for an abstract alias that returns a concrete instance.
 
@@ -207,9 +330,35 @@ app.bind('Config', {
 Bind a Class that provides a service and a callback that Injects the Dependency and provides a value:
 
 ```
-app.bind('Auth', Auth, true)
+/**
+ * The container supports binding common types of objects.
+ * Here's a few examples of what you can do:
+ */
+ 
+const container = new Container
 
-const loginToken = app.make('Auth').getToken()
+container.bind('object', {prop: true})
+
+container.bind('array', ['test'])
+
+container.bind('boolean', true)
+
+container.bind('number', 100)
+
+container.bind('MyClass', MyClass)
+
+container.bind('randomPick',()=>{
+	return 'yes!'
+})
+
+/**
+ * Bindings are shared instances by default.
+ * Specify "false" to force a binding to be unsharable.
+ * This forces classes and callbacks to be constructed fresh every time they are resolved.
+ */
+container.bind('MyCallback',()=>{
+	return Math.random()
+}, false)
 ```
 
 ---
@@ -223,18 +372,43 @@ app.setInstance('FileReader', new FileReader, true) //allow sharing
 ### Dependency Injection
 
 ```
-export default class Config {
-    constructor() { }
-}
-export default class MyService {
-    constructor(Config) {
-        this.config = Config
+
+/** Specify the aliases of needed dependencies in constructors. */
+
+class ClassA{
+    constructor(classB, classC){
+        this.classB = classB
+        this.classC = classC
     }
 }
-app.bind(Config)
-app.bind(MyService)
+class ClassB{
+    constructor(classC){
+        this.classC = classC
+    }
+}
+class ClassC{
+    constructor(App){
+        this.app = App
+    }
+}
 
-const ServiceInstance = app.make('MyService')
+
+/** Then, import and bind un-instantiated. */
+
+import {ClassA, ClassB} from './MyServices'
+
+const container = new Container
+
+container.bind('classA',ClassA)
+container.bind('classB',ClassB)
+
+
+/** Functions can also specify Dependencies. */
+
+container.bind('myCallback',(classA, classB, classC) => {
+	return 'You Bet!'  //Do something with the injections
+})
+
 ```
 
 
@@ -243,7 +417,13 @@ const ServiceInstance = app.make('MyService')
 Build or Resolve an instance from the container.
 
 ```
-const DatabaseService = app.make('DatabaseService')
+const classA = container.make('classA')
+
+const classB = container.make('classB')
+
+const classC = container.make('classC')
+
+const randomPick = container.make('myCallback')
 ```
 
 ---
@@ -272,7 +452,7 @@ if(!app.isBound('App')) {
 
 ---
 
-**`app.isResolved(abstract)`**
+**`app.isResolved(alias)`**
 
 Determines if a service abstract has an shared concrete instance that's already resolved.
 
@@ -283,12 +463,30 @@ if(app.isResolved('DatabaseService')){
 ```
 ---
 
-**`app.rebound(abstract)`**
+**`app.rebound(alias)`**
 
 Destroy and re-build a service abstract that has a shared concrete instance that's already resolved.
 
 ```
-app.rebound('AuthToken')
+app.rebound(alias)
+```
+---
+
+**`app.setInstance(alias, concrete)`**
+
+Set an concrete instance of a binding.
+
+```
+app.setInstance('AuthToken', { token: XXX})
+```
+---
+
+**`app.getInstance(alias)`**
+
+Get a concrete instance of a binding.
+
+```
+const token = app.getInstance('AuthToken')
 ```
 ---
 
@@ -362,16 +560,17 @@ MortalB.toMereMortal() undefined
 ```
 ---
 
-### Debugging Methods
+### Computed Container Properties
 
 Debugging methods allow you to list the current state of 
 the application container by logging the results to the console for table display.
 
 ```
-app.listProviders()
-app.listBindings()
-app.listMethods()
-app.listShared()
+app.providers
+app.bindings
+app.resolved
+app.sharable
+app.sharedWith
 ```
 
 ---
@@ -567,3 +766,4 @@ export default class Exception extends Error{
 }
 
 ```
+
