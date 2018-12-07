@@ -362,12 +362,6 @@ container.bind('MyCallback',()=>{
 ```
 
 ---
-**`app.setInstance(abstract, concrete, shared = false)`**
-
-```
-app.setInstance('FileReader', new FileReader, true) //allow sharing
-```
----
 
 ### Dependency Injection
 
