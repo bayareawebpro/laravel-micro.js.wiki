@@ -94,7 +94,7 @@ export default class Application extends LaravelMicro {
 
 		//Get the response from the middleware kernel.
 		kernel.handle(request, (finalRequest) => {
-			const next = finalRequest.get('next')
+			const next = finalRequest.next
 			if (this.isCallable(next)) next()
 		})
 	}
