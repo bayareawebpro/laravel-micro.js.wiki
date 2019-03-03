@@ -34,7 +34,7 @@ container.bind('classB',ClassB)
 /** Functions can also specify Dependencies. */
 
 container.bind('myCallback',(classA, classB, classC) => {
-	return 'You Bet!'  //Do something with the injections
+    return 'You Bet!'  //Do something with the injections
 })
 
 ```
