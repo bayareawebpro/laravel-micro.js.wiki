@@ -98,6 +98,13 @@ Get a concrete instance of a binding.
 ```
 const token = app.getInstance('AuthToken')
 ```
+---
+
+**`app.getName(Thing)`** 
+
+Returns a string of the Object "name" property or "constructor name" (class name).
+
+---
 ### Computed Container Properties
 
 Debugging methods allow you to list the current state of 
@@ -111,8 +118,3 @@ app.sharable
 app.sharedWith
 ```
 
----
-
-**`app.getName(Thing)`** 
-
-Returns a string of the Object "name" property or "constructor name" (class name).
