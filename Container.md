@@ -98,3 +98,21 @@ Get a concrete instance of a binding.
 ```
 const token = app.getInstance('AuthToken')
 ```
+### Computed Container Properties
+
+Debugging methods allow you to list the current state of 
+the application container by logging the results to the console for table display.
+
+```
+app.providers
+app.bindings
+app.resolved
+app.sharable
+app.sharedWith
+```
+
+---
+
+**`app.getName(Thing)`** 
+
+Returns a string of the Object "name" property or "constructor name" (class name).
