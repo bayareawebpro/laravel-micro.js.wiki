@@ -23,7 +23,6 @@ app.bind('Config', {
 })
 ```
 
-Bind a Class that provides a service and a callback that Injects the Dependency and provides a value:
 
 ```
 /**
