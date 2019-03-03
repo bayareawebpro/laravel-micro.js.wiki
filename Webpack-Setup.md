@@ -1,5 +1,6 @@
 Class Constructor names are parsed and read by the container for the dependency injection & service provider functionality. You'll need to configure Webpack / Laravel Mix to avoid mangling function names and add the aliases of the injections to the reserved words list. You can develop without specifying these options but once you compile for production you'll need to add them.
 
+```
 //Disable Terser/Uglify for constructors and the specified argument names.
 mix.options({
     //Laravel Mix 3.0
@@ -29,9 +30,10 @@ mix.options({
         }
     },
 })
-ES6 Class Extends
+```
+### ES6 Class Extends
 The codebase comes un-compiled so you can extend classes. Use the babel config below to enable compiling.
-
+```
 //Enable ES6 Babel Compile for LaravelMicro.js Sourcecode.
 mix.webpackConfig({
     module: {
@@ -47,3 +49,4 @@ mix.webpackConfig({
         }]
     }
 })
+```
