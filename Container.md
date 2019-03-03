@@ -17,8 +17,7 @@ Providers.forEach((ServiceProvider)=>{
     app.register(ServiceProvider)
 })
 
-app.boot()
-app.start()
+app.bootProviders()
 ```
 
 
