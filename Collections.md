@@ -9,7 +9,7 @@ import {Collection} from "laravel-micro.js"
 const collection = new Collection(response.data)
 ```
 
-[Example Vue Components on Medium](https://medium.com/@danielalvidrez/laravel-paginated-collections-with-vue-js-d68c0af05554)
+[Example Usage & Vue Components on Medium](https://medium.com/@danielalvidrez/laravel-paginated-collections-with-vue-js-d68c0af05554)
 
 ```
 /**
