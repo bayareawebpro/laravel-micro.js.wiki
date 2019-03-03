@@ -62,81 +62,63 @@ export default class Application extends LaravelMicro{
 ```
 
 
-
-#### Middleware Pipe Class
-
 ```
-export default class Authenticate {
-
-		/**
-     * @param app {Application}
-     * @param next
-     * @return void
-     */
-     
+export default class Authentication{
     constructor(App){
         this.app = App
     }
-    
-    /**
-     * Handle Middleware
-     * @param request {Request}
-     * @param nextPipe
-     * @return void
-     */
-    handle(request, next) {
-    
-
-      //Get parameters from the route request.
-      const to = request.get('to')
-      const from = request.get('from')
-      const routerNext = request.get('next')
-      
-      //Call the next middleware pipe.
-      next(request)
-    }
-}
-```
-
-#### Middleware Pipeline (App Kernel)
-```
-import Pipeline from "laravel-micro.js"
-export default class Kernel{
-    /**
-     * App Kernel Constructor
-     * @return void
-     */
-    constructor(App) {
-        this.app = App
-        this._middleware = []
-        this._pipeline = new Pipeline(App)
-    }
 
     /**
-     * Set Middleware Stack
-     * @param middleware {Array}
-     * @return void
-     */
-    setMiddleware(middleware){
-        this._middleware = middleware
-    }
-
-    /**
-     * Register Middleware Stack
-     * @param request {*}
-     * @param then {function}
+     * Handle Next.
+     * @param to
+     * @param from
+     * @param next
+     * @param nextMiddleware
      * @return {*}
      */
-    handle(request, then = (response) => response){
-        try{
-            return this._pipeline
-                .send(request)
-                .through(this._middleware)
-                .via('handle')
-                .then(then)
-        }catch (e) {
-            this.app.handleError(e)
+    handle({to, from, next}, nextMiddleware){
+
+        console.log('middleware:auth:handle', {to, from, next})
+
+        const response = {to, from, next}
+
+
+        //Hook Into Next.
+        if(to.path.includes('super-root') && this.app.make('currentUser').state.isAdmin === false){
+            response.next = ()=>{
+                console.log('middleware:auth:handle:next:unauthorized')
+                next('/unauthorized') //redirect route
+            }
+        }else{
+            response.next = ()=>{
+                console.log('middleware:auth:handle:next')
+                next() //next route
+            }
         }
+
+        return nextMiddleware(response)
+    }
+
+    /**
+     * Terminate Next.
+     * @param to
+     * @param from
+     * @param nextMiddleware
+     * @return {*}
+     */
+    terminate({to, from}, nextMiddleware){
+
+        console.log('middleware:auth:terminate', {to, from})
+
+        const response = {to, from}
+
+        //Add Optional Next.
+        response.next = ()=>{
+            console.log('middleware:auth:terminate:next')
+        }
+
+        return nextMiddleware(response)
     }
 }
+
 ```
