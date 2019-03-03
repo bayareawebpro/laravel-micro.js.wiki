@@ -20,7 +20,7 @@ app.errorHandler((Error) => {
 ### Error Handler
 
 The included error handler class is designed to interact with 'Exceptions" which can have a "handle" method.
-When the error is thrown it will get caught by the error handler and if there's a handle method that's callable it will call it can return the provided value.
+When the error is thrown it will get caught by the error handler.
 
 
 ```
