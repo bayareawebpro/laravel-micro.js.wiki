@@ -20,3 +20,81 @@ Providers.forEach((ServiceProvider)=>{
 app.boot()
 app.start()
 ```
+
+
+**`app.make(abstract)`**
+
+Build or Resolve an instance from the container.
+
+```
+const classA = container.make('classA')
+
+const classB = container.make('classB')
+
+const classC = container.make('classC')
+
+const randomPick = container.make('myCallback')
+```
+
+---
+**`app.destroy(abstract)`**
+
+```
+app.destroy('MyService')
+
+Container: UnBinding: "MyService"...
+Container: UnSharing "MyService"...
+Container: Destroying shared instance of "MyService"...
+Container: Cleaning up resolved references of "MyService"...
+```
+---
+
+**`app.isBound(abstract)`**
+
+Determines if a binding is available.
+Useful for binding temporary services or required services.
+
+```
+if(!app.isBound('App')) {
+    app.bind('App', () => App, true) //allow sharing
+}
+```
+
+---
+
+**`app.isResolved(alias)`**
+
+Determines if a service abstract has an shared concrete instance that's already resolved.
+
+```
+if(app.isResolved('DatabaseService')){
+    app.destroy('DatabaseService')
+}
+```
+---
+
+**`app.rebound(alias)`**
+
+Destroy and re-build a service abstract that has a shared concrete instance that's already resolved.
+
+```
+app.rebound(alias)
+```
+---
+
+**`app.setInstance(alias, concrete)`**
+
+Set an concrete instance of a binding.
+
+```
+app.setInstance('AuthToken', { token: XXX})
+```
+---
+
+**`app.getInstance(alias)`**
+
+Get a concrete instance of a binding.
+
+```
+const token = app.getInstance('AuthToken')
+```
