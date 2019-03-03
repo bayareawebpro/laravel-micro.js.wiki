@@ -1,5 +1,5 @@
 ## Error Handling
-Setting an error handler on the container allows you to catch all errors that bubble up from conatiner bindings.
+Setting an error handler on the container allows you to catch all errors that bubble up from container bindings.
 
 ### **`app.errorHandler(callback or ClassObject)`**
 
