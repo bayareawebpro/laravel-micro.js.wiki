@@ -44,7 +44,7 @@ container.bind('number', 100)
 container.bind('MyClass', MyClass)
 
 container.bind('randomPick',()=>{
-	return 'yes!'
+	return Math.random()
 })
 
 /**
@@ -53,6 +53,6 @@ container.bind('randomPick',()=>{
  * This forces classes and callbacks to be constructed fresh every time they are resolved.
  */
 container.bind('MyCallback',()=>{
-	return Math.random()
+	return 'yes!'
 }, false)
 ```
