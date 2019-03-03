@@ -60,7 +60,7 @@ export default class Application extends LaravelMicro{
 
 
 ```
-
+### Middleware Example
 
 ```
 export default class Authentication{
