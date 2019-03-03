@@ -60,3 +60,83 @@ export default class Application extends LaravelMicro{
 
 
 ```
+
+
+
+#### Middleware Pipe Class
+
+```
+export default class Authenticate {
+
+		/**
+     * @param app {Application}
+     * @param next
+     * @return void
+     */
+     
+    constructor(App){
+        this.app = App
+    }
+    
+    /**
+     * Handle Middleware
+     * @param request {Request}
+     * @param nextPipe
+     * @return void
+     */
+    handle(request, next) {
+    
+
+      //Get parameters from the route request.
+      const to = request.get('to')
+      const from = request.get('from')
+      const routerNext = request.get('next')
+      
+      //Call the next middleware pipe.
+      next(request)
+    }
+}
+```
+
+#### Middleware Pipeline (App Kernel)
+```
+import Pipeline from "laravel-micro.js"
+export default class Kernel{
+    /**
+     * App Kernel Constructor
+     * @return void
+     */
+    constructor(App) {
+        this.app = App
+        this._middleware = []
+        this._pipeline = new Pipeline(App)
+    }
+
+    /**
+     * Set Middleware Stack
+     * @param middleware {Array}
+     * @return void
+     */
+    setMiddleware(middleware){
+        this._middleware = middleware
+    }
+
+    /**
+     * Register Middleware Stack
+     * @param request {*}
+     * @param then {function}
+     * @return {*}
+     */
+    handle(request, then = (response) => response){
+        try{
+            return this._pipeline
+                .send(request)
+                .through(this._middleware)
+                .via('handle')
+                .then(then)
+        }catch (e) {
+            this.app.handleError(e)
+        }
+    }
+}
+```
