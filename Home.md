@@ -1,1 +1,1 @@
-LaravelMicro.js is a front-end framework for javascript applications that provides a dependency injection container and familiar framework design that encourages you to use object oriented principals.
+LaravelMicro.js is a front-end framework for javascript applications that provides a dependency injection container and familiar framework design that encourages you to use object oriented principles.
