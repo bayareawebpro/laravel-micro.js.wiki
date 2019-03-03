@@ -1,0 +1,74 @@
+```
+/**
+* We can set the provider to deferred and use a promise when using "app.make"
+* Or we can use an async boot method with "deferred = false" 
+* so the provider loads the service asynchronously as the app boots.
+
+
+import {ServiceProvider} from "laravel-micro.js"
+export default class LazyServiceProvider extends ServiceProvider {
+
+	/**
+	 * Provider Constructor.
+	 * @param app {Application}
+	 * @return void
+	 */
+	constructor(app) {
+		super(app)
+		this.deferred = false
+	}
+
+	/**
+	 * Register any application services
+	 * @return void
+	 */
+	register() {
+
+		this.app.bind('lazyService', () => {
+
+			//First we import the script.
+			return import('./LazyService.js').then((service) => {
+
+					//Then we re-bind the service as default export.
+					this.app.bind('lazyService', service.default)
+
+					//Then we call rebound to destroy this binding and construct the new binding.
+					return this.app.rebound('lazyService')
+				})
+		})
+	}
+
+
+	/**
+	 * (Promise Example) Boot any application services
+	 * @return void
+	 */
+	boot() {
+		this.app.make('lazyService').then((service)=>{
+			console.log('LAZZZZZYYYYYYYY', service.run())
+		})
+	}
+	
+	
+	/**
+	 * (Async Example) Boot any application services
+	 * @return void
+	 */
+	async boot() {
+		const service = await this.app.make('lazyService')
+		console.log('LAZZZZZYYYYYYYY', service.run())
+	}
+
+	
+	/**
+	 * Declare the aliases for the provided services
+	 * @return {Array}
+	 */
+	get provides() {
+		return [
+			'lazyService'
+		]
+	}
+}
+
+```
