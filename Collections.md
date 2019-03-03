@@ -3,3 +3,4 @@
 ```
 import {Collection} from "laravel-micro.js"
 ```
+
