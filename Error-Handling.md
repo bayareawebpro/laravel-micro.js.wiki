@@ -110,7 +110,7 @@ Result: {yourGood: true}
 ### Exception extends Error
 
 The framework includes examples for using custom errors referred to as "Exceptions".
-Exceptions can extend the browsers built-in Error interface.  In the example included Exceptions can have a "handle" method that is passed the application instance to its "handle" method.  This allows Error to handle themselves by reacting to the application state.
+Exceptions can extend the browsers built-in Error interface.  In the example included Exceptions can have a "handle" method that is passed the application instance to its "handle" method.  This allows Errors to "recover" by reacting to the application state.
 
 
 ```
