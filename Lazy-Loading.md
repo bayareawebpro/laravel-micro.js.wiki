@@ -24,7 +24,7 @@ this.app.make('lazyService').then((service)=>{
 ```
 
 Alternatively we can use an async boot method with `this.deferred = false`
-so the container fetches and builds the services asynchronously as the app boots.
+so the container fetches and instantiates the services asynchronously as the app boots.
 
 ```
 async boot() {
