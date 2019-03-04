@@ -9,5 +9,5 @@ This project was first a quest to see what could be done, and quickly turned int
 While not every frontend application needs this level of power, it's given me hopes to keep pushing forward in my quest to build the best applications I can, from the back to the front.
 
 
-## Webpack Caveats
+## Webpack Gotchas
 https://github.com/bayareawebpro/laravel-micro.js/wiki/Laravel-Mix-Setup
