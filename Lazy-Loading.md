@@ -31,9 +31,9 @@ async boot() {
   const serviceA = await this.app.make('lazyServiceA')
   const serviceB = await this.app.make('lazyServiceB')
   const serviceC = await this.app.make('lazyServiceC')
-  serviceA.run()
-  serviceB.start()
-  serviceC.boot()
+  serviceA.init()
+  serviceB.init()
+  serviceC.init()
 }
 ```
 
