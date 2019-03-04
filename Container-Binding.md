@@ -8,7 +8,6 @@ app.bind('RandomPick', () => Math.random(), false)
 
 ### Binding Alias References: From Abstract to Concrete
 **`app.bind(alias {String}, abstract {*}, isSharable {boolean})`**
-Add a binding for an abstract alias that returns a concrete instance.
 
 ```
 /**
