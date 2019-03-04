@@ -1,6 +1,9 @@
 The Pipeline class is how the Kernel iterates through the Middleware stack.  This functionality is available to be used for other purposes as well by implementing the included Pipeline class for other purposes.
 
 Here's an example of a simple additive pipeline that sums numbers and then multiplies the output.
+
+Note:  A new array of pipes must be passed to this process each time as the Pipeline removes each class is it's processed.  Just remember to use "slice()" so the array passed is not a reference.
+
 ```
 const PipeState = { state: 0 }
 import {PipeA, PipeB, PipeC} from "./Mocks"
