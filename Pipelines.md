@@ -1,6 +1,6 @@
 The Pipeline class is how the Kernel iterates through the Middleware/Pipeline stack.  This functionality is available to be used for other purposes by implementing the included Pipeline class.
 
-Caveats:  A new array of pipes must be passed to this process each time as the Pipeline removes each class from the array argument as is it's processed (which may be desired or undesired depending on your use case).  Just remember to use "slice()" so the array passed is not a reference to the original.
+**Caveats:**  A new array of pipes must be passed to this process each time as the Pipeline removes each class from the array argument as is it's processed (which may be desired or undesired depending on your use case).  Just remember to use "slice()" so the array passed is not a reference to the original.
 
 
 Here's an example of a simple additive pipeline that sums numbers and then multiplies the output.
