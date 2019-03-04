@@ -1,6 +1,13 @@
 ### Binding Alias References: From Abstract to Concrete
 Add an binding for an abstract alias that returns a concrete instance.
 
+**Bindings are shared instances by default.**
+ * Specify "false" to force a binding to be unsharable.
+ * This forces classes and callbacks to be constructed fresh every time they are resolved.
+```
+app.bind('RandomPick', () => Math.random(), false)
+```
+
 **`app.bind(alias {String}, abstract {*}, isSharable {boolean})`**
 
 
@@ -37,16 +44,7 @@ container.bind('number', 100)
 
 container.bind('MyClass', MyClass)
 
-container.bind('randomPick',()=>{
-	return Math.random()
+container.bind('location',()=>{
+  return window.location
 })
-
-/**
- * Bindings are shared instances by default.
- * Specify "false" to force a binding to be unsharable.
- * This forces classes and callbacks to be constructed fresh every time they are resolved.
- */
-container.bind('MyCallback',()=>{
-	return 'yes!'
-}, false)
 ```
