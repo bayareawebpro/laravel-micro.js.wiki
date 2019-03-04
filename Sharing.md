@@ -1,7 +1,7 @@
 #### Sharing References to Concrete Instances as Callable Methods
 
 The container's sharing API allows you to share references to bindings as functions.
-You can share many references with many objects and revoke access to all instances of specific references at any time.  This can useful for debugging by sharing with the window object or implementing temporary access to services as shown in the example below.
+You can share many references with many objects and revoke access to all instances of specific references at any time.  This can useful for debugging by sharing with the window object or implementing temporary access to services as shown in the examples below.
 
 ```
 app.bind('TempService', () => {
