@@ -17,4 +17,8 @@ config.setInstance({
 ```
 
 
-`**config.get(syntax, fallback = null)**`
+**config.get(syntax, fallback = null)**
+```
+let fallback = false
+const value config.get('my.nest.property', fallback)
+```
