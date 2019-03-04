@@ -3,7 +3,7 @@ Dependency Injection works by parsing the arguments of a callable binding.  If t
 You can simply hint the aliases of the required services which will be passed into the constructor.
 
 ## Caveats
-It's an all or nothing scenario.  There is currently no way to mix dependencies with other required arguments.
+It's an all or nothing scenario.  **makeWith** is not available. (I'd like to keep the bundle size micro, lol) There is currently no way to mix dependencies with other required arguments.
 To get around this, use a callback to return a constructed service. 
 
 ```
