@@ -39,7 +39,7 @@ const options = config.all()
 ```
 
 
-**config.setInstance()** (reset the root object)
+**config.setInstance(object)** (reset the root object)
 ```
 config.setInstance({
  debug: true
