@@ -8,7 +8,7 @@ app.bind('RandomPick', () => Math.random(), false)
 
 **Binding Alias References: From Abstract to Concrete**
 
-**`app.bind(alias {String}, abstract {*}, sharable {boolean})`**
+**`app.bind(alias {String}, abstract {*}, share {boolean})`**
 
 The container supports common objects types as well as primitives. Here's a few examples of what you can do:
 ```
