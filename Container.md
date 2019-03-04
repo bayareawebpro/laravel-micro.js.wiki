@@ -1,5 +1,23 @@
 # Application _extends_ LaravelMicro (Container)
 
+### Reactive Caveats:
+The container storage properties are set to non-configurable which prevents reactive watchers from polluting the container.  This means things will not update everywhere unless what you bind is already reactive.
+
+**To understand this let's digest a use case:**
+We have "V1" which will be called using the "Service" Binding.  When "Service" is instantiated it asks for V1 and returns a new reactive object using the new Vue.observer API.  Once instantiated it's resolved in a reactive state and everywhere it's used will be updated. 
+
+```
+//NonReactive Constructor
+app.bind('V1', V1)
+
+//Passed as Constructed and returned as Reactive.
+app.bind('Service', (V1) => Vue.observer(V1)) 
+
+const service = app.make('Service')
+```
+
+
+### Container Methods
 The container is the heart of your application and has useful methods for interacting with services and bindings.
 
 
@@ -116,19 +134,3 @@ app.resolved
 app.sharable
 app.sharedWith
 ```
-### Reactive Caveats:
-The container storage properties are set to non-configurable which prevents reactive watchers from polluting the container.  This means things will not update everywhere unless what you bind is already reactive.
-
-**To understand this let's digest a use case:**
-We have "V1" which will be called using the "Service" Binding.  When "Service" is instantiated it asks for V1 and returns a new reactive object using the new Vue.observer API.  Once instantiated it's resolved in a reactive state and everywhere it's used will be updated. 
-
-```
-//NonReactive Constructor
-app.bind('V1', V1)
-
-//Passed as Constructed and returned as Reactive.
-app.bind('Service', (V1) => Vue.observer(V1)) 
-
-const service = app.make('Service')
-```
-
