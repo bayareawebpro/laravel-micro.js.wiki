@@ -1,3 +1,20 @@
+```
+this.app.bind('lazyService', () => {
+
+    //First we import the script.
+    return import('./LazyService.js').then((service) => {
+
+    //Then we re-bind the service as default export.
+    this.app.bind('lazyService', service.default)
+
+    //Then we call rebound to destroy this binding and construct the new binding.
+    return this.app.rebound('lazyService')
+  })
+})
+```
+
+
+
 We can set `this.deferred = true` in the constructor and use a promise:
 ```
 boot() {
