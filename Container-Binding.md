@@ -9,12 +9,9 @@ app.bind('RandomPick', () => Math.random(), false)
 ### Binding Alias References: From Abstract to Concrete
 **`app.bind(alias {String}, abstract {*}, isSharable {boolean})`**
 
+The container supports binding common types of objects. Here's a few examples of what you can do:
 ```
-/**
- * The container supports binding common types of objects.
- * Here's a few examples of what you can do:
- */
- 
+
 const container = new Container
 
 container.bind('object', {prop: true})
