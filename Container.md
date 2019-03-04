@@ -16,8 +16,9 @@ app.bind('Service', (V1) => Vue.observable(V1))
 const service = app.make('Service')
 ```
 ```
-this.app.bind('User', User)
-this.app.bind('currentUser', (User, Vue) => {
+app.bind('Vue', () => Vue)
+app.bind('User', User)
+app.bind('currentUser', (User, Vue) => {
   return Vue.observable(User.setInstance({
     email: 'test@test.com',
   }))
