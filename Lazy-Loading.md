@@ -28,8 +28,12 @@ so the container fetches and instantiates the services asynchronously as the app
 
 ```
 async boot() {
-  const service = await this.app.make('lazyService')
-  console.log('LAZZZZZYYYYYYYY', service.run())
+  const serviceA = await this.app.make('lazyServiceA')
+  const serviceB = await this.app.make('lazyServiceB')
+  const serviceC = await this.app.make('lazyServiceC')
+  serviceA.run()
+  serviceB.start()
+  serviceC.boot()
 }
 ```
 
