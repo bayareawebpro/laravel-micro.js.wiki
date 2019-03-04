@@ -1,4 +1,6 @@
-Dependency Injection works by parsing the arguments of a callable binding.  If the binding is determined to be a **class** it will be constructed using the **_new_** keyword.  Once the arguments are parsed the container will then instantiate or build each of the dependencies required to resolve the binding.  If a circular dependency or bad binding is found an exception will be throw. 
+Dependency Injection works by parsing the arguments of a callable binding.  If the binding is determined to be a **class** it will be constructed using the **_new_** keyword.  Once the arguments are parsed the container will then instantiate or build each of the dependencies required to resolve the binding.  If a circular dependency or bad binding is found an exception will be thrown.
+
+You can simply hint the aliases of the required services which will be passed into the constructor.
 
 ```
 
