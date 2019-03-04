@@ -33,24 +33,6 @@ https://vuedose.tips/tips/8/
 The container has useful methods for interacting with services and bindings.
 
 
-```
-/**
-* Bootstrap the application
-*/
-import ErrorHandler from "./MyErrorHandler"
-import Application from "./Application"
-import Providers from "./ServiceProviders"
-
-const app = new Application
-app.errorHandler(Handler)
-
-Providers.forEach((ServiceProvider)=>{
-    app.register(ServiceProvider)
-})
-
-app.bootProviders()
-```
-
 
 **`app.make(abstract)`**
 
@@ -146,3 +128,19 @@ app.resolved
 app.sharable
 app.sharedWith
 ```
+## Bootstrap the application
+```
+import ErrorHandler from "./MyErrorHandler"
+import Application from "./Application"
+import Providers from "./ServiceProviders"
+
+const app = new Application
+app.errorHandler(Handler)
+
+Providers.forEach((ServiceProvider)=>{
+    app.register(ServiceProvider)
+})
+
+app.bootProviders()
+```
+
