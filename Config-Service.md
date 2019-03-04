@@ -29,3 +29,11 @@ const value = config.get('my.nest.property', fallback)
 ```
 config.set('my.nest.property', [1,2,3,4])
 ```
+
+
+
+
+**config.all()**
+```
+const options = config.all()
+```
