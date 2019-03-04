@@ -24,3 +24,16 @@ const result = (new Pipeline(App))
     })
 //result.state === 10
 ```
+
+
+Send through an alternate method in reverse:
+
+```
+const result2 = (new Pipeline(App))
+    .send(PipeState)
+    .through(pipes.slice().reverse())
+    .via('terminate')
+    .then((obj) => {
+        return obj
+    })
+```
