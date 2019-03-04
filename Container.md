@@ -6,7 +6,7 @@ The container is the heart of your application and has useful methods for intera
 The container storage properties are set to non-configurable which prevents reactive watchers from polluting the container.  This means things will not update everywhere unless what you bind is already reactive.
 
 **To understand this let's digest a use case:**
-We have V1 of our service which is also bound as Service.  Service is a shared instance by default. When "Service" is instantiated it asks for V1 and returns a new reactive object using the new Vue.observer API.  Once instantiated it's resolved in a reactive state and everywhere it's used will be updated.  Further calls to app.make('Service') will return the reactive object.
+We have V1 of our service which is also bound as Service.  Service is a shared instance by default. When "Service" is instantiated it asks for V1 and returns a new reactive object using the new Vue.observer API.  Once instantiated it's resolved in a reactive state and everywhere it's used will be updated. 
 
 ```
 //NonReactive Constructor
