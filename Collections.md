@@ -1,7 +1,9 @@
-### Collections Utility
 
 For a replica of Laravel's collection class I highly recommend **collect.js**
 [https://github.com/ecrmnn/collect.js/](https://github.com/ecrmnn/collect.js/)
+
+### Collections Utility
+
 
 This class has two use cases: 
 1) Simple Array CRUD functionality designed for reactive data (uses push, splice etc).
