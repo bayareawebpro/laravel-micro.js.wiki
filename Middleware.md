@@ -2,7 +2,7 @@ You can create middleware pipelines that can pass an instance of "something" (wh
 
 There are two implementations available: 
 1) The Kernel class provided by the "AppServiceProvider".
-2) The Pipeline class which is used by the Kernel.
+2) The Pipeline class which is used by the Kernel but can be used seperately.
 
 **Differences:**  The Kernel is designed to be able to run in reverse order using the terminate method as Laravel does shown below.
 
