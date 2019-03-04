@@ -25,11 +25,11 @@ app.bind('currentUser', (User, Vue) => {
 })
 ```
 
-## Advanced VueX Tips
+### Advanced VueX Tips
 https://vuedose.tips/tips/8/
 
 
-### Container Methods
+## Container Methods
 The container has useful methods for interacting with services and bindings.
 
 
