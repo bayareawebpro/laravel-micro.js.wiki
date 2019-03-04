@@ -1,4 +1,4 @@
-This included ConfigServiceProvider is a simple repository for storing key values in a object tree.  It features environment detection methods as part of it's interface.
+The included ConfigServiceProvider is a simple repository for storing key values in a object tree.  It features environment detection methods as part of it's interface.
 
 It has one required dependency (App) and one optional parameter options (object).
 
