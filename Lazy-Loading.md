@@ -1,8 +1,8 @@
 ```
 this.app.bind('lazyService', () => {
 
-    //First we import the script.
-    return import('./LazyService.js').then((service) => {
+  //First we import the script.
+  return import('./LazyService.js').then((service) => {
 
     //Then we re-bind the service as default export.
     this.app.bind('lazyService', service.default)
