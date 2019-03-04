@@ -1,8 +1,3 @@
-## Application _extends_ Container
-
-The container is the heart of your application and has many useful methods for interacting with services and bindings.
-
----
 ### Binding Alias References: From Abstract to Concrete
 Add an binding for an abstract alias that returns a concrete instance.
 
