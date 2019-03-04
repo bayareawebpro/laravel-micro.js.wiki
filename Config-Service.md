@@ -20,5 +20,12 @@ config.setInstance({
 **config.get(dotSyntax, fallback = null)**
 ```
 let fallback = false
-const value config.get('my.nest.property', fallback)
+const value = config.get('my.nest.property', fallback)
+```
+
+
+
+**config.set(dotSyntax, value)**
+```
+config.set('my.nest.property', [1,2,3,4])
 ```
