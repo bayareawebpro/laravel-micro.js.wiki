@@ -6,7 +6,7 @@ This class has two use cases:
 
 ```
 import {Collection} from "laravel-micro.js"
-const collection = new Collection(response.data)
+this.collection = new Collection(response.data)
 ```
 
 The reactive watching pattern with Vue.js:
