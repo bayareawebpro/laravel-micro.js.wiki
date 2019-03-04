@@ -9,7 +9,7 @@ import {Collection} from "laravel-micro.js"
 this.collection = new Collection(response.data)
 ```
 
-The reactive watching pattern with Vue.js:
+Example reactive watching pattern for Vue.js:
 ```
 watch:{
    'collection.urlParams': {
