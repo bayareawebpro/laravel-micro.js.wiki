@@ -1,4 +1,4 @@
-We can set the provider to deferred and use a promise when using `app.make('something')`.
+We can set `this.deferred = true` in the constructor and use a promise when using `app.make('something')`.
 
 Alternatively we can use an async boot method with `this.deferred = false`
 so the container fetches and builds the services asynchronously as the app boots.
