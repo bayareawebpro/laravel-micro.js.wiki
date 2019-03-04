@@ -45,3 +45,19 @@ config.setInstance({
  debug: true
 })
 ```
+
+
+
+**config.toConfig(dotSyntax)** (cast property to new config instance)
+```
+config.setInstance({
+  services:{
+    auth: {
+       token: 'XXX'
+    }
+  }
+})
+
+const auth = config.toConfig('services.auth')
+const token = auth.get('token')
+```
