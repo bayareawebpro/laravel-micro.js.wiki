@@ -1,7 +1,7 @@
 ### Collections Utility
 
 This class has two use cases: 
-1) Simple Array CRUD functionality.
+1) Simple Array CRUD functionality designed for reactive data (uses push, splice etc).
 2) Interface Directly with a Paginated Laravel Response.
 
 ```
