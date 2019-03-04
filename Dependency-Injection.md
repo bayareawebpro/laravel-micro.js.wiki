@@ -1,4 +1,4 @@
-Dependency Injection works by parsing the arguments of a callable binding.  If the binding is a class it will be constructed using the **_new_** keyword.  Once the arguments are parsed the container will then instantiate or build each of the dependencies required to resolve the binding.
+Dependency Injection works by parsing the arguments of a callable binding.  If the binding is determined to be a **class** it will be constructed using the **_new_** keyword.  Once the arguments are parsed the container will then instantiate or build each of the dependencies required to resolve the binding.
 
 ```
 
