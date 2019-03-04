@@ -9,6 +9,28 @@ import {Collection} from "laravel-micro.js"
 const collection = new Collection(response.data)
 ```
 
+
+```
+watch:{
+   'collection.urlParams': {
+      handler(){
+         this.request()
+      }
+   },
+},
+...
+
+const url = `${this.route}?${this.collection.urlParams}&search=${this.searchTerm}`
+
+await axios.request({
+   method: 'get',
+   url: url,
+})
+.then(({data}) => {
+   this.collection.setState(data)
+})
+```
+
 [Example Usage & Vue Components on Medium](https://medium.com/@danielalvidrez/laravel-paginated-collections-with-vue-js-d68c0af05554)
 
 ```
