@@ -2,6 +2,8 @@ The included ConfigServiceProvider is a simple repository for storing key values
 
 It has one required dependency (App) and one optional parameter options (object).  It can be instantiated from the container or you can import and use it manually.
 
+Preview this service in action on the demo app: https://bayareawebpro.github.io/laravel-micro.js/#/config
+
 ```
 import LaravelMicro, {AppServiceProvider, ConfigServiceProvider}  from 'laravel-micro.js'
 
