@@ -6,6 +6,9 @@ The container's storage properties are set to non-configurable which prevents re
 **To understand this let's digest a use case:**
 We have "V1" which will be called using the "Service" Binding.  When "Service" is instantiated it asks for V1 and returns a reactive object using the new Vue.observable API.  Once instantiated it's resolved in a reactive state and everywhere it's used will be updated.  V1 may have dependencies, so we first resolve those, then resolve the reactive service instance.
 
+** Advanced VueX Tips
+https://vuedose.tips/tips/8/
+
 ```
 //NonReactive Constructor
 app.bind('V1', V1)
