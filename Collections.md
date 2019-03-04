@@ -13,6 +13,7 @@ The reactive watching pattern with Vue.js:
 ```
 watch:{
    'collection.urlParams': {
+      immediate:true,
       handler(){
          this.request()
       }
