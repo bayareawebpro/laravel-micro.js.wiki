@@ -1,7 +1,7 @@
 We can set the provider to deferred and use a promise when using "app.make".
 
 Alternatively we can use an async boot method with "deferred = false" 
-so the provider loads the service asynchronously as the app boots.
+so the container boots the services asynchronously as the app boots.
 
 ```
 import {ServiceProvider} from "laravel-micro.js"
