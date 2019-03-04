@@ -1,6 +1,6 @@
 ### Application _extends_ LaravelMicro (Container)
 
-The container is the heart of the application and has many useful methods for interacting with services and bindings.
+The container is the heart of your application and has many useful methods for interacting with services and bindings.
 
 ```
 /**
