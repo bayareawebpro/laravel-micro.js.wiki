@@ -1,4 +1,4 @@
-The Pipeline class is how the Kernel iterates through the Middleware stack.  This functionality is available to be used for other purposes as well by implementing the included Pipeline class for other purposes.
+The Pipeline class is how the Kernel iterates through the Middleware/Pipeline stack.  This functionality is available to be used for other purposes as well by implementing the included Pipeline class for other purposes.
 
 Here's an example of a simple additive pipeline that sums numbers and then multiplies the output.
 
