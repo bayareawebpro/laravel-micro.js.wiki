@@ -106,8 +106,7 @@ Returns a string of the Object "name" property or "constructor name" (class name
 ---
 ### Computed Container Properties
 
-Debugging methods allow you to list the current state of 
-the application container.  The demo app uses these properties to visualize the entire container and it's service states.
+These properties allow you to list the current state of the application.  The demo app uses these properties to visualize the entire container and it's service states.
 
 ```
 app.providers
