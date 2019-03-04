@@ -11,7 +11,7 @@ app.bind('Config', ConfigClass)
 ```
 
 
-**Bind a Object:**
+**Bind Objects:**
 ```
 app.bind('Config', {
     debug: false,
