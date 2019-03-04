@@ -7,8 +7,8 @@ It's an all or nothing scenario.  **makeWith** is not available. There is curren
 
 ```
 app.bind('example', (App, Events)=>{
-const data = {...}
-return new Service(App, Events, data)
+   const data = {...}
+   return new Service(App, Events, data)
 })
 ```
 
