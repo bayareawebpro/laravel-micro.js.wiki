@@ -7,15 +7,16 @@ Note:  A new array of pipes must be passed to this process each time as the Pipe
 ```
 const PipeState = { state: 0 }
 import {PipeA, PipeB, PipeC} from "./Mocks"
-
 app.bind('App', App)
 app.bind('PipeA', PipeA)
 app.bind('PipeB', PipeB)
 app.bind('PipeC', PipeC)
 
+const pipes = [PipeA, PipeB, PipeC]
+
 const result = (new Pipeline(App))
     .send(PipeState)
-    .through([PipeA, PipeB, PipeC])
+    .through(pipes.slice())
     .via('handle')
     .then((obj) => {
         obj.state = (obj.state * 2)
