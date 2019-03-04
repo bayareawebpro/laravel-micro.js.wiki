@@ -1,5 +1,20 @@
 # Application _extends_ LaravelMicro (Container)
 
+## Bootstrap your Application
+```
+import ErrorHandler from "./MyErrorHandler"
+import Application from "./Application"
+import Providers from "./ServiceProviders"
+
+const app = new Application
+app.errorHandler(Handler)
+
+Providers.forEach((ServiceProvider)=>{
+    app.register(ServiceProvider)
+})
+
+app.bootProviders()
+```
 ### Reactive Caveats:
 The container's storage properties are set to non-configurable which prevents reactive watchers from polluting the container.  This means things will not update everywhere unless what you bind is already reactive.
 
@@ -128,19 +143,5 @@ app.resolved
 app.sharable
 app.sharedWith
 ```
-## Bootstrap the application
-```
-import ErrorHandler from "./MyErrorHandler"
-import Application from "./Application"
-import Providers from "./ServiceProviders"
 
-const app = new Application
-app.errorHandler(Handler)
-
-Providers.forEach((ServiceProvider)=>{
-    app.register(ServiceProvider)
-})
-
-app.bootProviders()
-```
 
