@@ -8,25 +8,8 @@
 app.bind('RandomPick', () => Math.random(), false)
 ```
 
-
-
 **`app.bind(alias {String}, abstract {*}, isSharable {boolean})`**
-Add an binding for an abstract alias that returns a concrete instance.
-
-**Bind a Class Constructor with Auto-Dependency Injection:**
-
-```
-app.bind('Config', ConfigClass)
-```
-
-
-**Bind Objects:**
-```
-app.bind('Config', {
-    debug: false,
-})
-```
-
+Add a binding for an abstract alias that returns a concrete instance.
 
 ```
 /**
