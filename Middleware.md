@@ -4,7 +4,7 @@ There are two implementations available:
 1) The Kernel class provided by the "AppServiceProvider".
 2) The Pipeline class which is used by the Kernel.
 
-Differences:  The Kernel is designed to be able to run in reverse order using the terminate method as Laravel does.
+**Differences:**  The Kernel is designed to be able to run in reverse order using the terminate method as Laravel does.
 
 ```
 import LaravelMicro, {ErrorHandler, AppServiceProvider, ConfigServiceProvider}  from 'laravel-micro.js'
