@@ -1,3 +1,5 @@
+This example hooks into VueRouter.   The **dispatch** and **terminate** methods will send the matched route through the middleware pipeline allowing you to check and redirect as determined by your middleware classes.
+
 ```
 import Vue from 'vue'
 import VueRouter from "vue-router"
