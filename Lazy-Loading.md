@@ -2,10 +2,10 @@
 this.app.bind('lazyService', () => {
 
   //First we import the script.
-  return import('./LazyService.js').then((service) => {
+  return import('./LazyService.js').then(({default}) => {
 
     //Then we re-bind the service as default export.
-    this.app.bind('lazyService', service.default)
+    this.app.bind('lazyService', default)
 
     //Then we call rebound to destroy this binding and construct the new binding.
     return this.app.rebound('lazyService')
