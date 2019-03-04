@@ -24,7 +24,7 @@ For the example implementation featured in the demo and preset package I've inte
 
 **Example Use Case**
 ```
-request 
+request (Matched Route Object)
 => Authenticate -> Post Existing Token & Bind User Object or Redirect (override next or call immediately)
 => LogStats     -> Record Visited Page
 => Dispatch     -> Matched Page with next()
