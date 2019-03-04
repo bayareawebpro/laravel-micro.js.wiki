@@ -9,6 +9,10 @@ This class has two use cases:
 1) Simple Array CRUD functionality designed for reactive data (uses push, splice etc).
 2) Interface Directly with a Paginated Laravel Response.  By watching the computed "urlParams" property you can synchronize the state of the collection with responses from Laravel routes.  
 
+The Vue Components on Medium are slightly out of date with the current implementation but it's pretty straight forward.
+
+[Example Usage & Vue Components on Medium](https://medium.com/@danielalvidrez/laravel-paginated-collections-with-vue-js-d68c0af05554)
+
 ```
 import {Collection} from "laravel-micro.js"
 this.collection = new Collection(response.data)
@@ -36,8 +40,6 @@ await axios.request({
    this.collection.setState(data)
 })
 ```
-
-[Example Usage & Vue Components on Medium](https://medium.com/@danielalvidrez/laravel-paginated-collections-with-vue-js-d68c0af05554)
 
 ```
 /**
