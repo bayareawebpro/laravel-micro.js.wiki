@@ -1,5 +1,7 @@
 Class Constructor names are parsed and read by the container for the dependency injection & service provider functionality. You'll need to configure Webpack / Laravel Mix to avoid mangling function names and add the aliases of the injections to the reserved words list. You can develop without specifying these options but once you compile for production you'll need to add them.
 
+An easy way to deal with this is by logging out the registered bindings using the **`app.bindings`** computed property
+
 ```
 //Disable Terser/Uglify for constructors and the specified argument names.
 mix.options({
