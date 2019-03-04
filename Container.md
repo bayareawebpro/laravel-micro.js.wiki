@@ -120,14 +120,14 @@ app.sharedWith
 The container storage properties are set to non-configurable which prevents reactive watchers from polluting the container.  This means things will not update everywhere unless what you bind is already reactive.
 
 **To understand this let's digest a use case:**
-We have V1 of our service which is also bound as Service.  Service is a shared instance by default. When "Service" is instantiated it asks for V1 and returns a new reactive object using the new Vue.observer API.  Once instantiated it's resolved in a reactive state and everywhere it's used will be updated. 
+We have "V1" which will be called using the "Service" Binding.  When "Service" is instantiated it asks for V1 and returns a new reactive object using the new Vue.observer API.  Once instantiated it's resolved in a reactive state and everywhere it's used will be updated. 
 
 ```
 //NonReactive Constructor
-app.bind('ServiceV1', ServiceV1)
+app.bind('V1', V1)
 
 //Passed as Constructed and returned as Reactive.
-app.bind('Service', (ServiceV1) => Vue.observer(ServiceV1)) 
+app.bind('Service', (V1) => Vue.observer(V1)) 
 
 const service = app.make('Service')
 ```
