@@ -25,7 +25,7 @@ app.bind('currentUser', (User, Vue) => {
 })
 ```
 
-### VueX Watchers
+### Integrating with VueX Watchers & Subscribers
 https://vuedose.tips/tips/8/
 
 
