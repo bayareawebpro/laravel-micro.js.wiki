@@ -1,12 +1,22 @@
 We can set `this.deferred = true` in the constructor and use a promise:
 ```
-this.app.make('lazyService').then((service)=>{
-  console.log('LAZZZZZYYYYYYYY', service.run())
-})
+boot() {
+  this.app.make('lazyService').then((service)=>{
+    console.log('LAZZZZZYYYYYYYY', service.run())
+  })
+}
 ```
 
 Alternatively we can use an async boot method with `this.deferred = false`
 so the container fetches and builds the services asynchronously as the app boots.
+
+```
+async boot() {
+  const service = await this.app.make('lazyService')
+  console.log('LAZZZZZYYYYYYYY', service.run())
+}
+```
+
 
 ```
 import {ServiceProvider} from "laravel-micro.js"
