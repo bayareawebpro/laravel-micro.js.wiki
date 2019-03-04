@@ -1,12 +1,3 @@
-## Quick Start Preset
-The easiest way to get started is by using the LaravelMicro Preset Package on a fresh Laravel Project.
-https://github.com/bayareawebpro/laravel-micro-preset
-
-## Example App
-Alternatively you can view a more complex codebase by checking out the source for the example app which is the **gh-pages branch** of this repo.
-https://github.com/bayareawebpro/laravel-micro.js/tree/gh-pages
-
-## Preface
 I started with Laravel 4.x, my first real framework as I moved away from Wordpress & Expression Engine.  Over the years it's really taught me to be a better programmer and truly appreciate the power that the core implementation offers. 
 
 As javascript has matured I've grown to love my frontend framework of choice (Vue.js) but the current functional paradigm in javascript left me frustrated and I longed for the structure and object oriented approach that I've learned from studying and working with Taylor's code on a nearly daily basis. 
