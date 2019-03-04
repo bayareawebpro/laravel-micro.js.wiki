@@ -1,8 +1,8 @@
-### Application _extends_ LaravelMicro (Container)
+# Application _extends_ LaravelMicro (Container)
 
 The container is the heart of your application and has useful methods for interacting with services and bindings.
 
-**Caveats: 
+### Caveats:
 The container storage properties are set to non-configurable which prevents reactive watchers from polluting the container.  This means things will not update everywhere unless what you bind is already reactive.
 
 **To understand this let's digest a use case:**
