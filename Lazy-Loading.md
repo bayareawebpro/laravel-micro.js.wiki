@@ -8,6 +8,7 @@ this.app.bind('lazyService', () => {
     this.app.bind('lazyService', default)
 
     //Then we call rebound to destroy this binding and construct the new binding.
+    //Subsequent calls will use the new binding.
     return this.app.rebound('lazyService')
   })
 })
