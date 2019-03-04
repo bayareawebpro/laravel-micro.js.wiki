@@ -69,12 +69,12 @@ const token = auth.get('token')
 ### Environment Detection: (computed properties)
 
 ```
-const boolVal = **config.isTesting**
+const boolVal = config.isTesting
 (Implementation: process.env.NODE_ENV === 'testing')
 
-const boolVal = **config.isDevelopment**
+const boolVal = config.isDevelopment
 (Implementation: process.env.NODE_ENV === 'development')
 
-const boolVal = **config.isProduction**
+const boolVal = config.isProduction
 (Implementation: process.env.NODE_ENV === 'production')
 ```
