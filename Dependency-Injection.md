@@ -14,6 +14,7 @@ return new Service(App, Events, data)
 ```
 
 
+## Full Example
 ```
 
 /** Specify the aliases of needed dependencies in constructors. */
