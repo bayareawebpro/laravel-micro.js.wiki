@@ -10,7 +10,7 @@ app.bind('RandomPick', () => Math.random(), false)
 
 **`app.bind(alias {String}, abstract {*}, share {boolean})`**
 
-The container supports common objects types as well as primitives. Here's a few examples of what you can do:
+The container supports common object types as well as primitives. Here's a few examples of what you can do:
 ```
 
 const container = new Container
