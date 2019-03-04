@@ -1,5 +1,6 @@
-We can set the provider to deferred and use a promise when using "app.make"
-Or we can use an async boot method with "deferred = false" 
+We can set the provider to deferred and use a promise when using "app.make".
+
+Alternatively we can use an async boot method with "deferred = false" 
 so the provider loads the service asynchronously as the app boots.
 
 ```
