@@ -70,11 +70,15 @@ const token = auth.get('token')
 
 ```
 const boolVal = config.isTesting
+```
 (Implementation: process.env.NODE_ENV === 'testing')
 
+```
 const boolVal = config.isDevelopment
+```
 (Implementation: process.env.NODE_ENV === 'development')
 
-const boolVal = config.isProduction
-(Implementation: process.env.NODE_ENV === 'production')
 ```
+const boolVal = config.isProduction
+```
+(Implementation: process.env.NODE_ENV === 'production')
