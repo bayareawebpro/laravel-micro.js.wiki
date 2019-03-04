@@ -1,3 +1,5 @@
+## Preface
+
 I started with Laravel 4.x, my first real framework as I moved away from Wordpress & Expression Engine.  Over the years it's really taught me to be a better programmer and truly appreciate the **power** that the core implementation offers. 
 
 As javascript has matured I've grown to love my UI frameworks like Vue.js but the current functional paradigm in javascript left me frustrated and I longed for the structure and object oriented approach that I've learned from studying and working with Taylor's code on a nearly daily basis. 
@@ -6,3 +8,6 @@ This project was first a quest to see what could be done, and quickly turned int
 
 While not every frontend application needs this level of power, it's given me hopes to keep pushing forward in my quest to build the best applications I can, from the back to the front.
 
+
+## Webpack Caveats
+https://github.com/bayareawebpro/laravel-micro.js/wiki/Laravel-Mix-Setup
