@@ -6,8 +6,6 @@ https://github.com/bayareawebpro/laravel-micro-preset
 Alternatively you can view a more complex codebase by checking out the source for the example app which is the **gh-pages branch** of this repo.
 https://github.com/bayareawebpro/laravel-micro.js/tree/gh-pages
 
-***
-
 ## Preface
 I started with Laravel 4.x, my first real framework as I moved away from Wordpress & Expression Engine.  Over the years it's really taught me to be a better programmer and truly appreciate the power that the core implementation offers. 
 
