@@ -14,6 +14,8 @@ request
 => middlewareA 
 => result
 
+## Implementation
+
 The implementation for Laravel prescribes that the object passed through the curtains is the Request.  Because frontend applications do not have a request in the Laravel sense we can pass through any type of object we like.
 
 For the example implementation featured in the demo and preset package I've integrated Vue Router's matched route object as the data that should be passed as the request through the stack.  In a sense, it's the user's request to visit a routed page.
