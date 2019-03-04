@@ -2,7 +2,7 @@
 
 This class has two use cases: 
 1) Simple Array CRUD functionality designed for reactive data (uses push, splice etc).
-2) Interface Directly with a Paginated Laravel Response.  By watching the computed "urlParams" property you can synchronize requests to Laravel with the state of the collection.  
+2) Interface Directly with a Paginated Laravel Response.  By watching the computed "urlParams" property you can synchronize the state of the collection with requests to Laravel routes.  
 
 ```
 import {Collection} from "laravel-micro.js"
