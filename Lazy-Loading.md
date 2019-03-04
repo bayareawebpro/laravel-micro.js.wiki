@@ -18,11 +18,9 @@ this.app.bind('lazyService', () => {
 
 We can set `this.deferred = true` in the constructor and use a promise:
 ```
-boot() {
-  this.app.make('lazyService').then((service)=>{
-    console.log('LAZZZZZYYYYYYYY', service.run())
-  })
-}
+this.app.make('lazyService').then((service)=>{
+  console.log('LAZZZZZYYYYYYYY', service.run())
+})
 ```
 
 Alternatively we can use an async boot method with `this.deferred = false`
