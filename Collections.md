@@ -1,5 +1,8 @@
 ### Collections Utility
 
+For a replica of Laravel's collection class I highly recommend **collect.js**
+[https://github.com/ecrmnn/collect.js/](https://github.com/ecrmnn/collect.js/)
+
 This class has two use cases: 
 1) Simple Array CRUD functionality designed for reactive data (uses push, splice etc).
 2) Interface Directly with a Paginated Laravel Response.  By watching the computed "urlParams" property you can synchronize the state of the collection with requests to Laravel routes.  
@@ -31,9 +34,6 @@ await axios.request({
    this.collection.setState(data)
 })
 ```
-
-For a replica of Laravel's collection class I highly recommend **collect.js**
-[https://github.com/ecrmnn/collect.js/](https://github.com/ecrmnn/collect.js/)
 
 [Example Usage & Vue Components on Medium](https://medium.com/@danielalvidrez/laravel-paginated-collections-with-vue-js-d68c0af05554)
 
