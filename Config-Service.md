@@ -37,3 +37,11 @@ config.set('my.nest.property', [1,2,3,4])
 ```
 const options = config.all()
 ```
+
+
+**config.setInstance()** (reset the root object)
+```
+config.setInstance({
+ debug: true
+})
+```
