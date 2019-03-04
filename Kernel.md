@@ -33,3 +33,5 @@ request (Matched Route Object)
 => LogStats     -> Send Stats to Server
 => result       -> Analyze 
 ```
+
+See [Middleware](https://github.com/bayareawebpro/laravel-micro.js/wiki/Middleware) and [Pipelines](https://github.com/bayareawebpro/laravel-micro.js/wiki/Pipelines)
