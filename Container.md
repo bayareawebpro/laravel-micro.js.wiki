@@ -8,11 +8,15 @@ To understand this let's digest a use case.  We have V1 of our service which is 
 
 Service is a shared instance by default. When "Service" is instantiated it asks for V1 and returns a new reactive object using the new Vue.observer API.  Once instantiated it's resolved in a reactive state and everywhere it's used will be updated.  Further calls to app.make('Service') will return the reactive object.
 
+```
+//NonReactive Constructor
 app.bind('ServiceV1', ServiceV1)
-app.bind('Service', (ServiceV1) => Vue.observer(ServiceV1))
+
+//Passed as Constructed and returned as Reactive.
+app.bind('Service', (ServiceV1) => Vue.observer(ServiceV1)) 
 
 const service = app.make('Service')
-
+```
 
 ```
 /**
