@@ -1,4 +1,4 @@
-## Middleware Pipelines
+The Pipeline class is how the Kernel iterates through the Middleware stack.  This functionality is available to be used for other purposes as well by implementing the included Pipeline class.
 
 ```
 const PipeState = { state: 0 }
