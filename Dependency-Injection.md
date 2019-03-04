@@ -3,7 +3,7 @@ Dependency Injection works by parsing the arguments of a callable binding.  If t
 You can simply hint the aliases of the required services which will be passed into the constructor.
 
 ## Caveats
-It's an all or nothing scenario.  **makeWith** is not available. There is currently no way to mix dependencies with other required arguments. To get around this, use a callback to return a constructed service. Or bind the required parameter before the service is called with **make**.
+It's an all or nothing scenario.  **makeWith** is not available. There is currently no way to mix dependencies with other required arguments. To get around this, use a callback to return a constructed service. Or, bind the required parameter before the service is called with **make**.
 
 ```
 app.bind('example', (App, Events)=>{
