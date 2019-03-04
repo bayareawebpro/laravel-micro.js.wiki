@@ -4,7 +4,7 @@ You can simply hint the aliases of the required services which will be passed in
 
 ## Caveats
 It's an all or nothing scenario.  There is currently no way to mix dependencies with other required arguments.
-To get around this, use a callback to return a constructed service:
+To get around this, use a callback to return a constructed service. 
 
 ```
 app.bind('example', (App, Events)=>{
