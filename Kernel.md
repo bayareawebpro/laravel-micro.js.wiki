@@ -21,3 +21,15 @@ request
 The implementation for Laravel prescribes that the object passed through the stack is the Request.  Because frontend applications do not have a request in the browser's context we can pass through any type of object we like.
 
 For the example implementation featured in the demo and preset package I've integrated Vue Router's matched route object as the data that should be passed as the request through the stack.  In a sense, it's the user's request to visit a routed page.
+
+**Example Use Case**
+```
+request 
+=> Authenticate -> Post Existing Token & Bind User Object or Redirect (override next or call immediately)
+=> LogStats     -> Record Visited Page
+=> Dispatch     -> Matched Page with next()
+=> Terminate    -> with User Object (router is idle)
+=> Authenticate -> Store User Object in Browser Storage
+=> LogStats     -> Send Stats to Server
+=> result       -> Analyze 
+```
