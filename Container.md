@@ -4,7 +4,7 @@
 The container storage properties are set to non-configurable which prevents reactive watchers from polluting the container.  This means things will not update everywhere unless what you bind is already reactive.
 
 **To understand this let's digest a use case:**
-We have "V1" which will be called using the "Service" Binding.  When "Service" is instantiated it asks for V1 and returns a reactive object using the new Vue.observer API.  Once instantiated it's resolved in a reactive state and everywhere it's used will be updated.  V1 may have dependencies, so we first resolve those, then resolve the reactive service.
+We have "V1" which will be called using the "Service" Binding.  When "Service" is instantiated it asks for V1 and returns a reactive object using the new Vue.observer API.  Once instantiated it's resolved in a reactive state and everywhere it's used will be updated.  V1 may have dependencies, so we first resolve those, then resolve the reactive service instance.
 
 ```
 //NonReactive Constructor
