@@ -18,7 +18,7 @@ const service = app.make('Service')
 
 
 ### Container Methods
-The container is the heart of your application and has useful methods for interacting with services and bindings.
+The container has useful methods for interacting with services and bindings.
 
 
 ```
