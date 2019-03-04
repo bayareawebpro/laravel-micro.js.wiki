@@ -5,6 +5,7 @@ The application is a house with two windows.  Both windows have multiple sets of
 
 As light enters the house, it passes through the curtains in the order of A-Z and as it exits it passes through from Z-A.  Both windows have the same set of curtains but the back-porch is in opposite order.
 
+```
 request 
 => middlewareA 
 => middlewareB 
@@ -13,6 +14,7 @@ request
 => middlewareB 
 => middlewareA 
 => result
+```
 
 ## Implementation
 
