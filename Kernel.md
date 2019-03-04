@@ -1,7 +1,7 @@
 The Kernel is an implementation of the included Pipeline class which is designed to work in similar manner as Laravel's does.
 
 ### Abstract
-The application is a house with two windows.  Both windows have multiple sets of curtains.  In order for light to pass through the house it must be allowed through both sets of curtains as it enters and exits.  
+The application is a house with two windows.  Both windows have curtains.  In order for light to pass through the house it must be allowed through both sets of curtains as it enters and exits.  
 
 As light enters the house, it passes through the curtains in the order of A-Z and as it exits it passes through from Z-A.  Both windows have the same set of curtains but the back-porch is in opposite order.
 
