@@ -29,8 +29,8 @@ request (Matched Route Object)
 => LogStats     -> Record Visited Page
 => Dispatch     -> Matched Page with next()
 => Terminate    -> with User Object (router is idle)
-=> Authenticate -> Store User Object in Browser Storage
 => LogStats     -> Send Stats to Server
+=> Authenticate -> Store User Object in Browser Storage
 => result       -> Analyze 
 ```
 
