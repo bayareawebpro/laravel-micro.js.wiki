@@ -12,6 +12,7 @@ A collection of other Laravel inspired packages for your new container.
 * [https://github.com/finer-vision/Validation](https://github.com/finer-vision/Validation)
 * [https://github.com/JenkinsDev/Validatinator](https://github.com/JenkinsDev/Validatinator)
 * [https://github.com/RobertGlynWilliams/vee-validate-laravel](https://github.com/RobertGlynWilliams/vee-validate-laravel)
+* [https://github.com/SpaceGazebo/Laravel-MessageBag-JS](https://github.com/SpaceGazebo/Laravel-MessageBag-JS)
 
 ### API 
 * [https://github.com/robsontenorio/vue-api-query](https://github.com/robsontenorio/vue-api-query)
