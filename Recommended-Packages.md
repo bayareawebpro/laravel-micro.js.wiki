@@ -15,3 +15,6 @@
 
 ### Routes
 * [https://github.com/tightenco/ziggy](https://github.com/tightenco/ziggy)
+
+### Language
+* [https://github.com/rmariuzzo/Lang.js](https://github.com/rmariuzzo/Lang.js)
