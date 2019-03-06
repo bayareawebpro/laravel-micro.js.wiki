@@ -20,6 +20,9 @@ A collection of other Laravel inspired packages for your new container.
 * [https://github.com/ecrmnn/collect.js/](https://github.com/ecrmnn/collect.js/)
 * [https://github.com/UniSharp/helpers.js](https://github.com/UniSharp/helpers.js)
 
+### Helpers
+* [https://github.com/tymondesigns/strrr](https://github.com/tymondesigns/strrr)
+
 ### Models 
 * [https://github.com/rapidjs/rapid.js](https://github.com/rapidjs/rapid.js)
 * [https://github.com/lorisleiva/javel](https://github.com/lorisleiva/javel)
