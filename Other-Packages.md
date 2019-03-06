@@ -6,6 +6,7 @@ A collection of other Laravel inspired packages for your new container.
 ### Validation 
 * [https://github.com/skaterdav85/validatorjs](https://github.com/skaterdav85/validatorjs)
 * [https://github.com/finer-vision/Validation](https://github.com/finer-vision/Validation)
+* [https://github.com/JenkinsDev/Validatinator](https://github.com/JenkinsDev/Validatinator)
 * [https://github.com/RobertGlynWilliams/vee-validate-laravel](https://github.com/RobertGlynWilliams/vee-validate-laravel)
 
 ### API 
