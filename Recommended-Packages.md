@@ -10,6 +10,9 @@
 ### Models 
 [https://github.com/lorisleiva/javel](https://github.com/lorisleiva/javel)
 
+### Routes
+[https://github.com/tightenco/ziggy](https://github.com/tightenco/ziggy)
+
 ***
 
 ### UnTested 
