@@ -34,6 +34,7 @@ A collection of other Laravel inspired packages for your new container.
 
 ### Route Management
 * [https://github.com/tightenco/ziggy](https://github.com/tightenco/ziggy)
+* [https://github.com/aaronlord/laroute](https://github.com/aaronlord/laroute)
 * [https://github.com/raniesantos/vue-routisan](https://github.com/raniesantos/vue-routisan) Maintainer Needed
 
 ### Language & Localization
