@@ -3,6 +3,9 @@ A collection of other Laravel inspired packages for your new container.
 ### Policies 
 * [https://github.com/mblarsen/browser-acl](https://github.com/mblarsen/browser-acl)
 
+### Factories & Seeding
+* [https://github.com/DanJFletcher/vue-model-factories](https://github.com/DanJFletcher/vue-model-factories)
+
 ### Validation 
 * [https://github.com/skaterdav85/validatorjs](https://github.com/skaterdav85/validatorjs)
 * [https://github.com/finer-vision/Validation](https://github.com/finer-vision/Validation)
