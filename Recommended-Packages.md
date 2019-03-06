@@ -4,6 +4,7 @@
 
 ### API 
 * [https://github.com/robsontenorio/vue-api-query](https://github.com/robsontenorio/vue-api-query)
+* [https://github.com/coderello/js-query-builder](https://github.com/coderello/js-query-builder)
 
 ### Collections 
 * [https://github.com/ecrmnn/collect.js/](https://github.com/ecrmnn/collect.js/)
