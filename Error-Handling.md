@@ -47,6 +47,46 @@ export default class Handler{
 
 ```
 
+### Exception extends Error
+
+The framework includes examples for using custom errors referred to as "Exceptions".
+Exceptions can extend the browsers built-in Error interface.  In the example included Exceptions can have a "handle" method that is passed the application instance.  This allows Errors to "recover" by reacting to the application state.
+
+
+```
+export default class Exception extends Error{
+    /**
+     * Generic Exception Class
+     * @param args {*}
+     */
+    constructor(...args) {
+        super(...args)
+        /**
+         * Arguments passed to the exception.
+         * @property args {Array}
+         */
+        this.args = args
+
+        /**
+         * The name of the Custom Exception.
+         * @property name {String}
+         */
+        this.name = 'Exception'
+
+        /**
+         * Handle from the exception when it's thrown.
+         * @param App {Application}
+         * @return {*}
+         */
+        this.handle = (App) => {
+        	//react to the exception when it's thrown.
+        }
+    }
+}
+
+```
+
+
 ### Self-Handling Exceptions
 
 If an exception is encountered that has a "handle" method, the method will be called and the exception can react to itself and provide a new instance from the container which will be resolved for the called binding.
@@ -102,43 +142,3 @@ Container: Sharing Instance of "badBinding".
 Result: {yourGood: true}
 
 ```    
-
-
-### Exception extends Error
-
-The framework includes examples for using custom errors referred to as "Exceptions".
-Exceptions can extend the browsers built-in Error interface.  In the example included Exceptions can have a "handle" method that is passed the application instance.  This allows Errors to "recover" by reacting to the application state.
-
-
-```
-export default class Exception extends Error{
-    /**
-     * Generic Exception Class
-     * @param args {*}
-     */
-    constructor(...args) {
-        super(...args)
-        /**
-         * Arguments passed to the exception.
-         * @property args {Array}
-         */
-        this.args = args
-
-        /**
-         * The name of the Custom Exception.
-         * @property name {String}
-         */
-        this.name = 'Exception'
-
-        /**
-         * Handle from the exception when it's thrown.
-         * @param App {Application}
-         * @return {*}
-         */
-        this.handle = (App) => {
-        	//react to the exception when it's thrown.
-        }
-    }
-}
-
-```
