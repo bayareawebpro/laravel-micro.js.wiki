@@ -7,6 +7,7 @@
 
 ### Collections 
 * [https://github.com/ecrmnn/collect.js/](https://github.com/ecrmnn/collect.js/)
+* [https://github.com/UniSharp/helpers.js](https://github.com/UniSharp/helpers.js)
 
 ### Models 
 * [https://github.com/lorisleiva/javel](https://github.com/lorisleiva/javel)
