@@ -23,6 +23,7 @@ A collection of other Laravel inspired packages for your new container.
 
 ### Helpers
 * [https://github.com/tymondesigns/strrr](https://github.com/tymondesigns/strrr)
+* [https://github.com/appstract/dd.js](https://github.com/appstract/dd.js)
 
 ### Models 
 * [https://github.com/rapidjs/rapid.js](https://github.com/rapidjs/rapid.js)
