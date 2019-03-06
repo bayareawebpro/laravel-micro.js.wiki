@@ -7,4 +7,5 @@
 ### Collections 
 [https://github.com/ecrmnn/collect.js/](https://github.com/ecrmnn/collect.js/)
 
-### Models [https://github.com/lorisleiva/javel](https://github.com/lorisleiva/javel)
+### Models 
+[https://github.com/lorisleiva/javel](https://github.com/lorisleiva/javel)
