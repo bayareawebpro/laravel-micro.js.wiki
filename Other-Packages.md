@@ -38,3 +38,4 @@ A collection of other Laravel inspired packages for your new container.
 
 ### Language
 * [https://github.com/rmariuzzo/Lang.js](https://github.com/rmariuzzo/Lang.js)
+* [https://github.com/rmariuzzo/Laravel-JS-Localization](https://github.com/rmariuzzo/Laravel-JS-Localization)
