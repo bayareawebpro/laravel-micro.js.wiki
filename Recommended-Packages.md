@@ -3,13 +3,13 @@
 * [https://github.com/finer-vision/Validation](https://github.com/finer-vision/Validation)
 
 ### API 
-[https://github.com/robsontenorio/vue-api-query](https://github.com/robsontenorio/vue-api-query)
+* [https://github.com/robsontenorio/vue-api-query](https://github.com/robsontenorio/vue-api-query)
 
 ### Collections 
-[https://github.com/ecrmnn/collect.js/](https://github.com/ecrmnn/collect.js/)
+* [https://github.com/ecrmnn/collect.js/](https://github.com/ecrmnn/collect.js/)
 
 ### Models 
-[https://github.com/lorisleiva/javel](https://github.com/lorisleiva/javel)
+* [https://github.com/lorisleiva/javel](https://github.com/lorisleiva/javel)
 
 ### Routes
-[https://github.com/tightenco/ziggy](https://github.com/tightenco/ziggy)
+* [https://github.com/tightenco/ziggy](https://github.com/tightenco/ziggy)
