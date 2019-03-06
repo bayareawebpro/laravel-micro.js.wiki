@@ -23,6 +23,7 @@ A collection of other Laravel inspired packages for your new container.
 * [https://github.com/UniSharp/helpers.js](https://github.com/UniSharp/helpers.js)
 * [https://github.com/tymondesigns/strrr](https://github.com/tymondesigns/strrr)
 * [https://github.com/appstract/dd.js](https://github.com/appstract/dd.js)
+* [https://github.com/g3n1us/g3n1us_helpers.js](https://github.com/g3n1us/g3n1us_helpers.js)
 
 ### Models 
 * [https://github.com/rapidjs/rapid.js](https://github.com/rapidjs/rapid.js)
