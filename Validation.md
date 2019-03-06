@@ -1,1 +1,0 @@
-Checkout [https://github.com/skaterdav85/validatorjs](https://github.com/skaterdav85/validatorjs)
