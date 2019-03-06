@@ -7,7 +7,6 @@
 * [https://github.com/RobertGlynWilliams/vee-validate-laravel](https://github.com/RobertGlynWilliams/vee-validate-laravel)
 
 ### API 
-* [https://github.com/rapidjs/rapid.js](https://github.com/rapidjs/rapid.js)
 * [https://github.com/robsontenorio/vue-api-query](https://github.com/robsontenorio/vue-api-query)
 * [https://github.com/coderello/js-query-builder](https://github.com/coderello/js-query-builder)
 
@@ -16,6 +15,7 @@
 * [https://github.com/UniSharp/helpers.js](https://github.com/UniSharp/helpers.js)
 
 ### Models 
+* [https://github.com/rapidjs/rapid.js](https://github.com/rapidjs/rapid.js)
 * [https://github.com/lorisleiva/javel](https://github.com/lorisleiva/javel)
 
 ### Forms
