@@ -25,7 +25,7 @@ A collection of other Laravel inspired packages for your new container.
 * [https://github.com/sahibalejandro/form-object](https://github.com/sahibalejandro/form-object)
 * [https://github.com/mathewparet/form-error-control](https://github.com/mathewparet/form-error-control)
 
-### Routes
+### Route Management
 * [https://github.com/tightenco/ziggy](https://github.com/tightenco/ziggy)
 * [https://github.com/raniesantos/vue-routisan](https://github.com/raniesantos/vue-routisan) Maintainer Needed
 
