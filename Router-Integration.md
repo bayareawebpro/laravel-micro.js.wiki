@@ -24,7 +24,6 @@ export default class VueServiceProvider extends ServiceProvider{
         Vue.prototype.$app = this.app
 
         this.app.bind('Vue', () => Vue)
-        this.app.bind('Events', () => new Vue)
     }
 
     /**
@@ -47,15 +46,13 @@ export default class VueServiceProvider extends ServiceProvider{
                 },
             ]
         }))
-        this.app.bind('VueRoot', (Router, Events) => {
+        this.app.bind('VueRoot', (Router) => {
 
             Router.beforeEach((to, from, next) => {
-                Events.$emit('route:before', {to, from, next})
                 this.app.dispatch({to, from, next})
             })
 
             Router.afterEach((to, from) => {
-                Events.$emit('route:after', {to, from})
                 this.app.terminate({to, from})
             })
 
