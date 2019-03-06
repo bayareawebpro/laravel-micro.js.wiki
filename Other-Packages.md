@@ -5,6 +5,7 @@ A collection of other Laravel inspired packages for your new container.
 
 ### Factories & Seeding
 * [https://github.com/DanJFletcher/vue-model-factories](https://github.com/DanJFletcher/vue-model-factories)
+* [https://github.com/marak/Faker.js/](https://github.com/marak/Faker.js/)
 
 ### Validation 
 * [https://github.com/skaterdav85/validatorjs](https://github.com/skaterdav85/validatorjs)
