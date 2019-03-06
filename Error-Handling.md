@@ -79,7 +79,7 @@ export default class Exception extends Error{
          * @return {*}
          */
         this.handle = (App) => {
-        	//react to the exception when it's thrown.
+        	//react to the exception when it's caught by the error handler.
         }
     }
 }
