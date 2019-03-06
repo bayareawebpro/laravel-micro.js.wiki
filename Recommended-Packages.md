@@ -12,8 +12,3 @@
 
 ### Routes
 [https://github.com/tightenco/ziggy](https://github.com/tightenco/ziggy)
-
-***
-
-### UnTested 
-[https://github.com/KABBOUCHI/laravel-mix-vue-auto-routing](https://github.com/KABBOUCHI/laravel-mix-vue-auto-routing)
