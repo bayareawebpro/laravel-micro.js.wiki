@@ -27,6 +27,7 @@ A collection of other Laravel inspired packages for your new container.
 ### Models 
 * [https://github.com/rapidjs/rapid.js](https://github.com/rapidjs/rapid.js)
 * [https://github.com/lorisleiva/javel](https://github.com/lorisleiva/javel)
+* [https://github.com/aarondfrancis/vue-model](https://github.com/aarondfrancis/vue-model)
 
 ### Forms
 * [https://github.com/sahibalejandro/form-object](https://github.com/sahibalejandro/form-object)
