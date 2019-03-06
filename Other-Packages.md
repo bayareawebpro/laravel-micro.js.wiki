@@ -15,6 +15,7 @@
 
 ### Forms
 * [https://github.com/sahibalejandro/form-object](https://github.com/sahibalejandro/form-object)
+* [https://github.com/mathewparet/form-error-control](https://github.com/mathewparet/form-error-control)
 
 ### Routes
 * [https://github.com/tightenco/ziggy](https://github.com/tightenco/ziggy)
