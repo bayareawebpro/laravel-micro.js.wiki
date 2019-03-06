@@ -4,6 +4,7 @@
 ### Validation 
 * [https://github.com/skaterdav85/validatorjs](https://github.com/skaterdav85/validatorjs)
 * [https://github.com/finer-vision/Validation](https://github.com/finer-vision/Validation)
+* [https://github.com/RobertGlynWilliams/vee-validate-laravel](https://github.com/RobertGlynWilliams/vee-validate-laravel)
 
 ### API 
 * [https://github.com/robsontenorio/vue-api-query](https://github.com/robsontenorio/vue-api-query)
