@@ -38,6 +38,7 @@ A collection of other Laravel inspired packages for your new container.
 * [https://github.com/tightenco/ziggy](https://github.com/tightenco/ziggy)
 * [https://github.com/raniesantos/vue-routisan](https://github.com/raniesantos/vue-routisan) Maintainer Needed
 
-### Language
+### Language & Localization
 * [https://github.com/rmariuzzo/Lang.js](https://github.com/rmariuzzo/Lang.js)
 * [https://github.com/rmariuzzo/Laravel-JS-Localization](https://github.com/rmariuzzo/Laravel-JS-Localization)
+* [https://github.com/kirschbaum-development/laravel-translations-loader](https://github.com/kirschbaum-development/laravel-translations-loader)
