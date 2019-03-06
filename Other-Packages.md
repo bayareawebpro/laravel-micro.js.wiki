@@ -24,6 +24,7 @@
 
 ### Routes
 * [https://github.com/tightenco/ziggy](https://github.com/tightenco/ziggy)
+* [https://github.com/raniesantos/vue-routisan](https://github.com/raniesantos/vue-routisan) Maintainer Needed
 
 ### Language
 * [https://github.com/rmariuzzo/Lang.js](https://github.com/rmariuzzo/Lang.js)
