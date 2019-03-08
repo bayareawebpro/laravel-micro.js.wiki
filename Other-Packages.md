@@ -17,6 +17,7 @@ A collection of other Laravel inspired packages for your new container.
 ### API 
 * [https://github.com/robsontenorio/vue-api-query](https://github.com/robsontenorio/vue-api-query)
 * [https://github.com/coderello/js-query-builder](https://github.com/coderello/js-query-builder)
+* [https://github.com/happyDemon/vue-echo](https://github.com/happyDemon/vue-echo)
 
 ### Collections & Helpers
 * [https://github.com/ecrmnn/collect.js/](https://github.com/ecrmnn/collect.js/)
