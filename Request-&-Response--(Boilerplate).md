@@ -1,5 +1,3 @@
-# Directions
-
 
 ## Binding
 Bind the classes to container with `false` specified so refresh instances are provided every time.
@@ -207,6 +205,44 @@ export default class Response{
     get from(){
         return this.attributes.from || false
     }
+}
+
+```
+
+
+## Middleware Usage
+```
+export default class AuthenticateSession {
+
+	constructor(App) {
+	    this.$app = App
+	}
+
+	/**
+	 * Handle Next.
+     * @param request {Object}
+     * @param nextPipe function
+	 * @return {*}
+	 */
+	handle(request, nextPipe) {
+
+        if(request.hasGuard('auth') && !request.user()){
+            this.$app.log('[Middleware] AuthenticateSession')
+            request.redirect(`/auth/authorize?redirect=${request.to.path}`)
+        }
+
+        return nextPipe(request)
+	}
+
+	/**
+	 * Terminate Next.
+	 * @param response {Object}
+	 * @param nextPipe function
+	 * @return {*}
+	 */
+	terminate(response, nextPipe) {
+		return nextPipe(response)
+	}
 }
 
 ```
