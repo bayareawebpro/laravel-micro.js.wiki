@@ -5,7 +5,6 @@ Bind the classes to container with `false` specified so refresh instances are pr
 this.app.bind('Request',Request, false)
 this.app.bind('Response',Response, false)
 
-
 this.app.bind('Router', () => {
     const router = new VueRouter(Routes)
     router.beforeEach((to, from, next)  => this.app.dispatch({to, from, next}))
