@@ -1,0 +1,96 @@
+```
+export default class Request{
+
+    /**
+     * Constructor
+     * @param App
+     * @param Store
+     * @return void
+     */
+    constructor(App, Store) {
+        this.$app = App
+        this.$store = Store
+        this.route      = {to: null,from: null, next: null}
+        this.attributes = {to: null,from: null, next: null}
+    }
+
+    /**
+     * Get Current User
+     * @returns {*}
+     */
+    user(){
+        return this.$store.getters['account/user'] || false
+    }
+
+    /**
+     * Capture Router Object
+     * @param routerObj
+     * @return Request
+     */
+    capture({to, from, next}){
+        this.attributes = {to,from,next}
+        this.route      = {to,from,next}
+        return this
+    }
+
+    /**
+     * Get Route Guards
+     * @returns {*|Array}
+     */
+    get guard(){
+        const {guard} = this.attributes.to.meta
+        return guard || []
+    }
+
+    /**
+     * Has Guard
+     * @param alias
+     * @returns {boolean}
+     */
+    hasGuard(alias){
+        return this.guard.includes(alias)
+    }
+
+    /**
+     * Get Next Route
+     * @returns {*|Array}
+     */
+    get to(){
+        return this.attributes.to || false
+    }
+
+    /**
+     * Get Previous Route
+     * @returns {*|Array}
+     */
+    get from(){
+        return this.attributes.from || false
+    }
+
+    /**
+     * "Next" Callback
+     * @return void
+     */
+    next(){
+        this.attributes.next()
+    }
+
+    /**
+     * Redirect
+     * @param path
+     * @returns {function(): *}
+     */
+    redirect(path){
+        return this.attributes.next = () => this.route.next(path)
+    }
+
+    /**
+     * Redirect to Previous Route
+     * @return void
+     */
+    previous(){
+        this.redirect(this.from.fullPath)
+    }
+}
+
+```
