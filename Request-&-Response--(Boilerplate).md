@@ -24,6 +24,15 @@ this.app.bind('VueRoot', (Router, Store) => new Vue({
 
 ## "Application" methods:
 ```
+constructor() {
+    super()
+    this.errorHandler(ErrorHandler)
+    this._stack = [
+        AuthenticateSession,
+        RedirectIfAuthenticated,
+    ]
+}
+
 /**
  * Dispatch Route Request through Middleware Stack.
  * @return void
