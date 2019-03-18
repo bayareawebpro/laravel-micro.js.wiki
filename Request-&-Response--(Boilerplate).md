@@ -219,8 +219,8 @@ export default class AuthenticateSession {
 
 	/**
 	 * Handle Next.
-     * @param request {Object}
-     * @param nextPipe function
+         * @param request {Object}
+         * @param nextPipe function
 	 * @return {*}
 	 */
 	handle(request, nextPipe) {
