@@ -1,3 +1,6 @@
+
+## Request
+
 ```
 export default class Request{
 
@@ -90,6 +93,51 @@ export default class Request{
      */
     previous(){
         this.redirect(this.from.fullPath)
+    }
+}
+
+```
+
+## Response
+```
+export default class Response{
+
+    /**
+     * Constructor
+     * @param App
+     * @param Store
+     * @return void
+     */
+    constructor(App, Store) {
+        this.$app = App
+        this.$store = Store
+        this.attributes = {to: null, from: null}
+    }
+
+    /**
+     * Make Router Response Object
+     * @param routerObj
+     * @return Response
+     */
+    make({to, from}){
+        this.attributes = {to,from}
+        return this
+    }
+
+    /**
+     * Get Current Route
+     * @returns {*|Array}
+     */
+    get to(){
+        return this.attributes.to || false
+    }
+
+    /**
+     * Get Previous Route
+     * @returns {*|Array}
+     */
+    get from(){
+        return this.attributes.from || false
     }
 }
 
