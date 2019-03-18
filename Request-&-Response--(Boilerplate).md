@@ -1,3 +1,13 @@
+# Directions
+
+
+## Binding
+Bind the classes to container with `false` specified so refresh instances are provided every time.
+```
+this.app.bind('Request',Request, false)
+this.app.bind('Response',Response, false)
+```
+
 
 ## Request
 
