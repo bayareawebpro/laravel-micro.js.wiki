@@ -25,37 +25,37 @@ this.app.bind('VueRoot', (Router, Store) => new Vue({
 ## "Application" methods:
 ```
 /**
-	 * Dispatch Route Request through Middleware Stack.
-	 * @return void
-	 */
-	dispatch(routerObj) {
+ * Dispatch Route Request through Middleware Stack.
+ * @return void
+ */
+dispatch(routerObj) {
 
-	    const request = this.make('Request').capture(routerObj)
-		this
-			.make('Kernel')
-			.setMiddleware(this._stack.slice())
-			.handle(request, (result) => {
-				if (this.isCallable(result.next)) {
-                    result.next()
-				}
-			})
-	}
+    const request = this.make('Request').capture(routerObj)
+    this
+        .make('Kernel')
+        .setMiddleware(this._stack.slice())
+        .handle(request, (result) => {
+            if (this.isCallable(result.next)) {
+                result.next()
+            }
+        })
+}
 
-	/**
-	 * Dispatch Route Request in Reverse Order through Middleware Stack via Terminate.
-	 * @return void
-	 */
-	terminate(routerObj) {
-        const response = this.make('Response').make(routerObj)
-		this
-			.make('Kernel')
-			.setMiddleware(this._stack.slice().reverse())
-			.terminate(response, (result) => {
-				if (this.isCallable(result.next)) {
-                    result.next()
-				}
-			})
-	}
+/**
+ * Dispatch Route Request in Reverse Order through Middleware Stack via Terminate.
+ * @return void
+ */
+terminate(routerObj) {
+    const response = this.make('Response').make(routerObj)
+    this
+        .make('Kernel')
+        .setMiddleware(this._stack.slice().reverse())
+        .terminate(response, (result) => {
+            if (this.isCallable(result.next)) {
+                result.next()
+            }
+        })
+}
 ```
 
 ## Request
