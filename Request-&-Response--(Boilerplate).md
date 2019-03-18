@@ -22,7 +22,7 @@ this.app.bind('VueRoot', (Router, Store) => new Vue({
 }))
 ```
 
-## "Application" methods:
+## Add Application.js methods (extend container):
 ```
 constructor() {
     super()
