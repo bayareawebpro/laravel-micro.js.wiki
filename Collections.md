@@ -7,7 +7,7 @@ For a replica of Laravel's collection class I highly recommend **collect.js**
 
 This class has two use cases: 
 1) Simple Array CRUD functionality designed for reactive data (uses push, splice etc).
-2) Interface Directly with an Advanced Paginated Laravel Response.  By watching the computed "urlParams" property you can synchronize the state of the collection with responses from Laravel routes.  
+2) Interface Directly with an Advanced Paginated Laravel Response `paginate()`.  By watching the computed "urlParams" property you can synchronize the state of the collection with responses from Laravel routes.  
 
 The Vue Components on Medium are slightly out of date with the current implementation but it's pretty straight forward.
 
