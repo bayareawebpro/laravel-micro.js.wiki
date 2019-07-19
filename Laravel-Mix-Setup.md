@@ -5,7 +5,7 @@ An easy way to deal with this is by logging the registered bindings using the **
 ```
 //Disable Terser/Uglify for constructors and the specified argument names.
 mix.options({
-    //Laravel Mix 3.0
+    //Laravel Mix 2.0
     uglify: {
         uglifyOptions: {
             mangle: {
