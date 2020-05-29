@@ -1,3 +1,3 @@
-# Refer to new documentation:
+# Documentation:
 
 https://bayareawebpro.github.io/laravel-micro.js
