@@ -1,5 +1,8 @@
 A collection of other Laravel inspired packages for your new container.
 
+### PHP Standard Library for JavaScript
+* https://locutus.io/php/
+
 ### Policies 
 * [https://github.com/mblarsen/browser-acl](https://github.com/mblarsen/browser-acl)
 
